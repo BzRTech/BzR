@@ -164,36 +164,51 @@
 
     <!-- WEBGIS -->
     <section class="section section--alt" id="webgis" aria-labelledby="webgis-titulo">
-      <div class="wrap gis">
-        <div class="gis__copy">
-          <p class="label reveal">03 · WebGIS</p>
-          <h2 id="webgis-titulo" class="section__title reveal">Seu território, em uma tela.</h2>
-          <p class="section__lead reveal">
-            Transformamos shapefiles, planilhas com coordenadas e imagens de satélite em
-            mapas web que qualquer pessoa da equipe consegue usar — no escritório ou em campo.
-          </p>
-          <ul class="checks reveal">
-            <li>Mapas interativos com camadas temáticas</li>
-            <li>Cadastro e gestão de ativos georreferenciados</li>
-            <li>Coleta em campo, direto do celular</li>
-            <li>Indicadores e relatórios por região</li>
-          </ul>
-          <ul class="stack reveal" aria-label="Tecnologias">
-            <li>PostGIS</li><li>GeoServer</li><li>QGIS</li><li>OpenLayers</li><li>Leaflet</li><li>MapLibre</li>
-          </ul>
+      <div class="wrap">
+        <div class="gis">
+          <div class="gis__copy">
+            <p class="label reveal">03 · WebGIS</p>
+            <h2 id="webgis-titulo" class="section__title reveal">Seu território, em uma tela.</h2>
+            <p class="section__lead reveal">
+              Transformamos shapefiles, planilhas com coordenadas e imagens de satélite em
+              mapas web que qualquer pessoa da equipe consegue usar — no escritório ou em campo.
+            </p>
+          </div>
+          <div class="gis__list">
+            <ul class="checks reveal">
+              <li>Mapas interativos com camadas temáticas</li>
+              <li>Cadastro e gestão de ativos georreferenciados</li>
+              <li>Coleta em campo, direto do celular</li>
+              <li>Indicadores e relatórios por região</li>
+            </ul>
+            <ul class="stack reveal" aria-label="Tecnologias">
+              <li>PostGIS</li><li>GeoServer</li><li>QGIS</li><li>OpenLayers</li><li>Leaflet</li><li>MapLibre</li>
+            </ul>
+          </div>
         </div>
 
-        <figure class="map reveal">
+        <figure class="map live reveal">
           <div class="map__ui">
-            <span class="map__title"><span class="bloco bloco--xs"></span> mapa.bzr</span>
-            <div class="map__layers" role="group" aria-label="Camadas do mapa">
-              <button type="button" class="chip is-on" data-layer="relevo" aria-pressed="true">Relevo</button>
-              <button type="button" class="chip is-on" data-layer="ativos" aria-pressed="true">Ativos</button>
-              <button type="button" class="chip" data-layer="grade" aria-pressed="false">Grade</button>
+            <span class="map__title"><span class="bloco bloco--xs"></span> BzR Território</span>
+            <a class="chip" href="https://portifoliobzr.onrender.com/territorio" target="_blank" rel="noopener">Tela cheia ↗</a>
+          </div>
+          <div class="live__frame" id="mapa-real" data-src="https://portifoliobzr.onrender.com/territorio">
+            <picture>
+              <source srcset="assets/webgis-preview.webp" type="image/webp" />
+              <img class="live__preview" src="assets/webgis-preview.jpg" width="1440" height="809" loading="lazy"
+                   alt="WebGIS BzR Território: imagem de satélite com ruas pavimentadas em verde e não pavimentadas em vermelho, camadas à esquerda e painel de indicadores à direita" />
+            </picture>
+            <div class="live__overlay">
+              <button type="button" class="btn btn--green btn--lg live__play">
+                <span class="bloco bloco--sm bloco--white"></span> Explorar o mapa ao vivo
+              </button>
+              <p class="live__hint">Plataforma real, com dados de demonstração</p>
             </div>
           </div>
-          <canvas id="mapa" aria-label="Ilustração de um mapa WebGIS com curvas de nível e pontos de ativos"></canvas>
-          <figcaption class="map__coords"><span id="coords">passe o mouse no mapa</span><span id="scale">1:25.000</span></figcaption>
+          <figcaption class="map__coords">
+            <span id="live-status">prévia · clique para interagir</span>
+            <span>Leaflet · PostGIS</span>
+          </figcaption>
         </figure>
       </div>
     </section>
@@ -268,6 +283,9 @@
         <div class="cta__actions reveal">
           <!-- Troque o endereço abaixo pelo e-mail comercial da BzR -->
           <a class="btn btn--green btn--lg" href="mailto:contato@seudominio.com.br?subject=Quero%20conversar%20sobre%20um%20projeto">Iniciar conversa</a>
+          <a class="btn btn--outline-light btn--lg" href="https://wa.me/5583993454556?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20BzR%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 7.6c.3-.3.8-.3 1 .1l.8 1.5c.2.3.1.7-.1 1l-.6.6c.5 1 1.3 1.8 2.3 2.3l.6-.6c.3-.3.7-.3 1-.1l1.5.8c.4.2.5.7.1 1l-.7.8c-.5.5-1.3.7-2 .4-2.2-.9-4-2.7-4.9-4.9-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg> WhatsApp
+          </a>
           <code class="cta__cmd">bzr ~ % iniciar conversa</code>
         </div>
       </div>
@@ -287,6 +305,11 @@
       <p class="footer__copy">© <span id="ano">2026</span> BzR Technology</p>
     </div>
   </footer>
+
+  <a class="wa-float" href="https://wa.me/5583993454556?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20BzR%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp: (83) 99345-4556">
+    <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 7.6c.3-.3.8-.3 1 .1l.8 1.5c.2.3.1.7-.1 1l-.6.6c.5 1 1.3 1.8 2.3 2.3l.6-.6c.3-.3.7-.3 1-.1l1.5.8c.4.2.5.7.1 1l-.7.8c-.5.5-1.3.7-2 .4-2.2-.9-4-2.7-4.9-4.9-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg>
+    <span class="wa-float__label">Fale no WhatsApp</span>
+  </a>
 
   <script src="js/main.js" defer></script>
 </body>
