@@ -55,6 +55,13 @@
 
   initLiveMap();
 
+  // Gráficos de quadradinhos (página CIB): cada <i> é um quadrado, os primeiros ficam "on"
+  document.querySelectorAll(".waffle[data-total]").forEach(function (el) {
+    var total = +el.dataset.total, on = +el.dataset.on, html = "";
+    for (var i = 0; i < total; i++) html += i < on ? '<i class="on"></i>' : "<i></i>";
+    el.innerHTML = html;
+  });
+
   // ---------- WebGIS real: carrega o iframe só quando a pessoa pede ----------
   function initLiveMap() {
     var frame = document.getElementById("mapa-real");
