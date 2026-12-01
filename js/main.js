@@ -55,6 +55,27 @@
 
   initLiveMap();
 
+  // Contagem regressiva até o prazo do CIB/Sinter (31/12/2026)
+  document.querySelectorAll("[data-deadline]").forEach(function (el) {
+    var days = Math.ceil((new Date(el.dataset.deadline) - new Date()) / 86400000);
+    if (days > 0) {
+      el.querySelector("[data-days]").textContent = days;
+      el.querySelector("[data-unit]").textContent = (days === 1 ? "dia" : "dias") + " até 31 de dezembro de 2026";
+    } else {
+      el.querySelector("[data-label]").textContent = "O prazo passou. A obrigação continua.";
+      el.querySelector("[data-days]").textContent = "Todo mês";
+      el.querySelector("[data-days]").classList.add("is-text");
+      el.querySelector("[data-unit]").textContent = "cada mudança no imóvel precisa chegar ao Sinter";
+    }
+  });
+
+  // Gráficos de quadradinhos (página CIB): cada <i> é um quadrado, os primeiros ficam "on"
+  document.querySelectorAll(".waffle[data-total]").forEach(function (el) {
+    var total = +el.dataset.total, on = +el.dataset.on, html = "";
+    for (var i = 0; i < total; i++) html += i < on ? '<i class="on"></i>' : "<i></i>";
+    el.innerHTML = html;
+  });
+
   // ---------- WebGIS real: carrega o iframe só quando a pessoa pede ----------
   function initLiveMap() {
     var frame = document.getElementById("mapa-real");

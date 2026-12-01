@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gestão pública — BzR WebGIS | BzR Technology</title>
+<meta name="description" content="WebGIS da BzR para gestão de projetos de geoprocessamento e das demandas municipais — mapa, campo e gestão, num só lugar." />
+<link rel="canonical" href="https://bzr.tec.br/gestao-publica" />
+<meta property="og:title" content="BzR WebGIS — O território da sua cidade, sob controle." />
+<meta property="og:description" content="Plataforma WebGIS e cadastro imobiliário para prefeituras: mapa, campo, gestão e CIB/Sinter." />
+<meta property="og:url" content="https://bzr.tec.br/gestao-publica" />
+<meta property="og:image" content="https://bzr.tec.br/assets/webgis-preview.jpg" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="apple-touch-icon" href="assets/app-icon.svg" />
+<meta name="theme-color" content="#0A0B0A" />
+<meta name="color-scheme" content="dark" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+/* Tema escuro por padrao — acompanha o resto da plataforma (Territorio,
+   O.S., Demandas). O verde-sinal #008037 continua sendo a cor de acao em
+   preenchimentos solidos; sobre fundo escuro, textos e marcas usam o tom
+   claro --green-t, que tem contraste suficiente (8,5:1 contra o preto). */
+:root{--ink:#F1F3EF;--paper:#0A0B0A;--paper2:#141614;--card:#121412;--card-2:#171A17;--deep:#0A0B0A;--deep-muted:#6B6F69;--green:#008037;--green-t:#4FBE7D;--green-d:#00A046;--muted:rgba(241,243,239,.56);--line:rgba(255,255,255,.14);--line-soft:rgba(255,255,255,.07);--display:'Space Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--display);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--green-t);text-decoration:none}a:hover{color:#7ED4A0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.kick{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--green-t);display:flex;align-items:center;gap:11px}
+.kick .mk{width:9px;height:9px;background:var(--green-t);border-radius:0 4px 0 0;flex:none}
+.mark{display:flex;align-items:flex-end;gap:0}
+.mark .bz{font-weight:700;letter-spacing:-.03em;line-height:.8;font-size:22px}
+.mark .flag{width:19px;height:11px;background:var(--green-t);border-radius:0 6px 0 0;margin-left:2px;transform:translateY(-7px)}
+.mark .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-left:11px;padding-bottom:2px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-size:14.5px;font-weight:600;letter-spacing:-.01em;padding:14px 22px;border-radius:0 14px 0 0;border:1px solid transparent;cursor:pointer;transition:.16s}
+.btn.solid{background:var(--green);color:#fff}.btn.solid:hover{background:var(--green-d);color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--ink)}.btn.ghost:hover{border-color:var(--ink);color:var(--ink);background:rgba(255,255,255,.05)}
+.btn.onink{background:#fff;color:var(--deep)}.btn.onink:hover{background:#E9EBE6;color:var(--deep)}
+.btn.onwhite{border-color:rgba(255,255,255,.5);color:#fff}.btn.onwhite:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.1)}
+.ctaacts{display:flex;flex-wrap:wrap;gap:12px}
+.ctaside{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.qr{display:flex;align-items:center;gap:16px;background:#fff;color:var(--deep);padding:14px 20px 14px 14px;border-radius:0 18px 0 0;transition:.16s}
+.qr:hover{color:var(--deep);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.qr img{width:104px;height:104px;display:block;flex:none}
+.qr .txt{display:flex;flex-direction:column;gap:3px}
+.qr .txt b{font-size:15px;font-weight:600;letter-spacing:-.02em}
+.qr .txt span{font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--deep-muted)}
+.wa{position:fixed;right:26px;bottom:26px;z-index:40;display:flex;align-items:center;gap:10px;background:var(--card-2);border:1px solid var(--line);color:#fff;padding:14px 18px;border-radius:0 16px 0 0;font-size:14px;font-weight:600;letter-spacing:-.01em;box-shadow:0 8px 26px rgba(10,11,10,.22);transition:.16s}
+.wa:hover{background:var(--green);color:#fff}
+.wa .d{width:8px;height:8px;background:var(--green-t);border-radius:0 4px 0 0;flex:none;animation:blink 1.05s steps(1) infinite}
+.wa:hover .d{background:#fff}
+.wa .num{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.6)}
+.wa:hover .num{color:rgba(255,255,255,.85)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(10,11,10,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+header .in{max-width:1200px;margin:0 auto;padding:16px 40px;display:flex;align-items:center;gap:36px}
+nav{display:flex;gap:26px;margin-left:auto}
+nav a{font-size:14px;color:var(--muted);font-weight:500}nav a:hover{color:var(--ink)}
+nav a.entrar{color:var(--green-t)}nav a.entrar:hover{color:#7ED4A0}
+header .btn{padding:11px 18px;font-size:13.5px}
+
+/* hero */
+.hero{padding-top:88px}
+.hero h1{font-size:clamp(44px,6.4vw,84px);font-weight:700;letter-spacing:-.04em;line-height:.94;margin:26px 0 0;max-width:19ch;text-wrap:balance}
+.hero h1 .g{color:var(--green-t)}
+.cur{display:inline-block;background:var(--green-t);border-radius:0 .3em 0 0;width:.5em;height:.88em;vertical-align:-.06em;margin-left:.1em;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{0%,48%{opacity:1}49%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cur,.wa .d{animation:none}}
+.cta h2 .cur,.mods .sechead h2 .cur{background:#fff}
+.hero .sub{font-size:19.5px;line-height:1.55;color:rgba(241,243,239,.72);max-width:56ch;margin:26px 0 0;text-wrap:pretty}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.proof{display:flex;flex-wrap:wrap;gap:0 34px;margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.proof span{display:flex;align-items:center;gap:9px;padding:6px 0}
+.proof span::before{content:"";width:6px;height:6px;background:var(--green-t);border-radius:0 3px 0 0}
+.shot{margin-top:52px;position:relative}
+.shot .frame{background:var(--card);border:1px solid var(--line);border-bottom:none;border-radius:0 34px 0 0;padding:12px 12px 0;position:relative;overflow:hidden}
+.shot .bar{display:flex;align-items:center;gap:8px;padding:4px 8px 12px}
+.shot .bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
+.shot .bar .u{margin-left:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:rgba(255,255,255,.42)}
+.shot .slot{height:520px;background:var(--paper2);position:relative;overflow:hidden}
+.shot .slot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;position:relative;z-index:1}
+.shot .slot .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.shot .slot .empty .mk{width:26px;height:26px;background:var(--green-t);border-radius:0 10px 0 0}
+
+/* section frame */
+section{padding-top:104px;padding-bottom:104px}
+.sechead{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;padding-bottom:34px;border-bottom:1px solid var(--line)}
+.sechead h2{font-size:clamp(30px,3.6vw,46px);font-weight:700;letter-spacing:-.035em;line-height:1.02;margin:18px 0 0;max-width:24ch;text-wrap:balance}
+.sechead .note{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right;line-height:1.8}
+
+/* recursos */
+.grid8{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);margin-top:1px}
+.feat{background:var(--paper);padding:30px 28px 34px;display:flex;flex-direction:column;gap:10px;transition:.16s}
+.feat:hover{background:var(--card)}
+.feat .n{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--green-t)}
+.feat h3{font-size:18.5px;font-weight:600;letter-spacing:-.02em;margin:0}
+.feat p{font-size:14px;line-height:1.55;color:var(--muted);margin:0}
+.feat p b{color:var(--ink);font-weight:600}
+
+/* módulos */
+.mods{background:var(--card);color:#fff}
+.mods .sechead{border-color:rgba(255,255,255,.14)}
+.mods .sechead h2{color:#fff}
+.mods .sechead .note{color:rgba(255,255,255,.45)}
+.modlist{display:flex;flex-direction:column}
+.mod{display:grid;grid-template-columns:56px 1.1fr 1.6fr auto;gap:28px;align-items:center;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.mod .n{font-family:var(--mono);font-size:12px;color:var(--green-t);font-weight:700}
+.mod h3{font-size:23px;font-weight:600;letter-spacing:-.025em;margin:0}
+.mod p{font-size:14.5px;color:rgba(255,255,255,.62);margin:0;line-height:1.5}
+.states{display:flex;gap:7px}
+.st{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;padding:5px 10px;border-radius:0 8px 0 0;white-space:nowrap}
+.st.p{background:rgba(197,160,0,.16);color:#e0c34a}
+.st.a{background:rgba(0,128,55,.2);color:#4fbe7d}
+.st.c{background:rgba(255,255,255,.1);color:rgba(255,255,255,.55)}
+.extend{display:flex;align-items:center;gap:14px;margin-top:30px;font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.extend .mk{width:9px;height:9px;background:var(--green-t);border-radius:0 4px 0 0;flex:none}
+
+/* diferenciais */
+.diff{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:44px}
+.dcard{background:var(--card);border:1px solid var(--line-soft);border-radius:0 24px 0 0;padding:34px 34px 38px;display:flex;flex-direction:column;gap:12px}
+.dcard .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-t)}
+.dcard h3{font-size:25px;font-weight:700;letter-spacing:-.028em;margin:0;line-height:1.1}
+.dcard p{font-size:15px;line-height:1.6;color:var(--muted);margin:0;max-width:44ch}
+.dcard p b{color:var(--ink);font-weight:600}
+
+/* como funciona */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.step{padding:28px 26px 0 0;border-right:1px solid var(--line-soft);display:flex;flex-direction:column;gap:12px}
+.step:last-child{border-right:none}
+.step .n{font-family:var(--mono);font-size:34px;font-weight:700;color:var(--green-t);letter-spacing:-.04em;line-height:1}
+.step h3{font-size:18px;font-weight:600;letter-spacing:-.02em;margin:0}
+.step p{font-size:14px;color:var(--muted);line-height:1.55;margin:0}
+
+/* cta */
+.cta{background:var(--green);color:#fff;padding:88px 0}
+.cta .in{display:grid;grid-template-columns:1fr auto;gap:44px;align-items:center}
+.cta h2{font-size:clamp(32px,4.4vw,58px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:16px 0 0;max-width:20ch}
+.cta .kick{color:rgba(255,255,255,.75)}.cta .kick .mk{background:#fff}
+
+/* footer */
+footer{background:var(--card);color:rgba(255,255,255,.6);padding:56px 0 40px}
+footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}
+footer .mark .bz{color:#fff}footer .mark .tag{color:rgba(255,255,255,.45)}
+footer p{font-size:14px;line-height:1.6;margin:16px 0 0;max-width:34ch}
+footer h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.42);font-weight:500;margin:0 0 14px}
+footer .col{display:flex;flex-direction:column;gap:9px}
+footer .col a{font-size:14.5px;color:rgba(255,255,255,.75)}footer .col a:hover{color:#fff}
+footer .bot{display:flex;justify-content:space-between;gap:20px;padding-top:22px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+
+/* Integração com bzr.tec.br */
+a.mark{color:var(--ink)}a.mark:hover{color:var(--ink)}
+.sitebar{background:#000;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.sitebar .in{max-width:1200px;margin:0 auto;padding:8px 40px;display:flex;gap:22px;align-items:center}
+.sitebar a{color:var(--muted)}.sitebar a:hover{color:var(--ink)}.sitebar a.on{color:var(--ink)}
+.sitebar a.on::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;background:var(--green-t);border-radius:0 3px 0 0}
+
+/* CIB / Sinter */
+.cibx{background:var(--green);color:#fff;position:relative;overflow:hidden}
+.cibx .kick{color:#FFD23F}.cibx .kick .mk{background:#FFD23F}
+.cibx__grid{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center}
+.cibx h2{font-size:clamp(34px,4.6vw,62px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:20px 0 0;max-width:18ch;text-wrap:balance}
+.cibx h2 .y{color:#FFD23F}
+.cibx p.lead{font-size:18px;line-height:1.6;color:rgba(255,255,255,.85);max-width:56ch;margin:24px 0 0}
+.cibx .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.cibx + section{padding-top:104px}
+.btn.sun{background:#FFD23F;color:var(--deep)}.btn.sun:hover{background:#FFE27A;color:var(--deep)}
+.countdown{background:var(--paper);color:var(--ink);border-radius:0 34px 0 0;padding:32px 34px;display:flex;flex-direction:column;gap:6px}
+.countdown__label{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#FFD23F}
+.countdown__n{font-size:clamp(84px,11vw,148px);font-weight:700;letter-spacing:-.06em;line-height:.9;margin-top:8px}
+.countdown__unit{font-size:17px;color:var(--muted)}
+.cibx__nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;border-top:1px solid rgba(255,255,255,.3)}
+.cibx__nums div{padding:26px 26px 0 0;display:flex;flex-direction:column;gap:8px}
+.cibx__nums div+div{padding-left:26px;border-left:1px solid rgba(255,255,255,.2)}
+.cibx__nums b{font-size:clamp(36px,4vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.cibx__nums span{font-size:14.5px;color:rgba(255,255,255,.82);max-width:30ch}
+.cibx__nums em{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.cibx__how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.cibx__how div{background:rgba(0,0,0,.18);border-radius:0 22px 0 0;padding:26px 26px 30px;display:flex;flex-direction:column;gap:10px}
+.cibx__how .n{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;color:#FFD23F}
+.cibx__how h3{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:0}
+.cibx__how p{font-size:14.5px;color:rgba(255,255,255,.8);margin:0;line-height:1.55}
+.cibx__more{display:inline-flex;align-items:center;gap:10px;margin-top:36px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.cibx__more:hover{color:#FFD23F}
+@media(max-width:1000px){.cibx__grid,.cibx__nums,.cibx__how{grid-template-columns:1fr}.cibx__nums div,.cibx__nums div+div{padding:22px 0;border-left:0;border-bottom:1px solid rgba(255,255,255,.2)}}
+@media(max-width:680px){.sitebar .in{padding:8px 22px;gap:16px}.countdown{padding:24px}}
+
+@media(max-width:1000px){.ctaside{align-items:stretch}.grid8{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(2,1fr)}.diff{grid-template-columns:1fr}.mod{grid-template-columns:40px 1fr;gap:14px}.mod p,.mod .states{grid-column:2}.cta .in,footer .top{grid-template-columns:1fr}.sechead{grid-template-columns:1fr}.sechead .note{text-align:left}}
+@media(max-width:680px){.wrap,header .in{padding-left:22px;padding-right:22px}nav{display:none}header .in{gap:16px}header .mark .tag{display:none}header .btn{margin-left:auto;white-space:nowrap}.grid8{grid-template-columns:1fr}.shot .slot{height:300px}.wa{right:16px;bottom:16px;padding:13px 15px}.wa .num{display:none}.qr{padding:12px}.qr img{width:88px;height:88px}}
+</style>
+</head>
+<body>
+<div class="sitebar"><div class="in"><a href="index.html">BzR Technology</a><a class="on" href="gestao-publica.html">Gestão pública</a><a href="cib.html">CIB/Sinter</a></div></div>
+<header>
+<div class="in">
+<a class="mark" href="index.html" aria-label="BzR Technology — início"><span class="bz">BzR</span><span class="flag"></span><span class="tag">WebGIS</span></a>
+<nav><a href="#cib">CIB/Sinter</a><a href="#recursos">Recursos</a><a href="#modulos">Módulos</a><a href="#diferenciais">Diferenciais</a><a href="#contato">Contato</a><a class="entrar" href="https://portifoliobzr.onrender.com/territorio" target="_blank" rel="noopener">Acessar plataforma</a></nav>
+<a class="btn solid" href="#contato">Solicitar demonstração</a>
+</div>
+</header>
+
+<div class="hero wrap">
+<div class="kick"><span class="mk"></span>Plataforma WebGIS para gestão pública</div>
+<h1>O território da sua cidade, <span class="g">sob controle.</span><span class="cur"></span></h1>
+<p class="sub">WebGIS da BzR para gestão de projetos de geoprocessamento e das demandas municipais — mapa, campo e gestão, num só lugar.</p>
+<div class="acts"><a class="btn solid" href="#contato">Solicitar demonstração</a><a class="btn ghost" href="https://portifoliobzr.onrender.com/territorio" target="_blank" rel="noopener">Acessar a plataforma</a></div>
+<div class="proof"><span>Offline-first</span><span>Dados georreferenciados</span><span>Controle de acesso por papel</span></div>
+<div class="shot">
+<div class="frame">
+<div class="bar"><i></i><i></i><i></i><span class="u">bzr-webgis / mapa</span></div>
+<div class="slot"><picture><source srcset="assets/webgis-preview.webp" type="image/webp" /><img src="assets/webgis-preview.jpg" alt="Tela do BzR WebGIS: mapa de satélite com ruas por pavimentação e painel de indicadores" width="1440" height="809" /></picture></div>
+</div>
+</div>
+</div>
+
+<section id="cib" class="cibx">
+<div class="wrap">
+<div class="cibx__grid">
+<div>
+<div class="kick"><span class="mk"></span>Reforma Tributária · CIB e Sinter</div>
+<h2>O CPF do imóvel chegou. <span class="y">Sua cidade está pronta?</span></h2>
+<p class="lead">A Lei Complementar nº 214/2025 deu a cada imóvel do Brasil um código nacional, o CIB. Quem fornece os dados urbanos ao Sinter é a prefeitura. Os municípios do interior têm até 31 de dezembro de 2026 para integrar o cadastro e, depois, precisam mantê-lo em dia todo mês.</p>
+<div class="acts"><a class="btn sun" href="https://wa.me/5583993454556?text=Ol%C3%A1!%20Quero%20um%20diagn%C3%B3stico%20do%20cadastro%20imobili%C3%A1rio%20do%20meu%20munic%C3%ADpio%20para%20o%20CIB%2FSinter." target="_blank" rel="noopener">Pedir diagnóstico do município</a><a class="btn onwhite" href="cib.html">Entender o CIB</a></div>
+</div>
+<div class="countdown" data-deadline="2026-12-31T23:59:59-03:00">
+<span class="countdown__label" data-label>Prazo legal · municípios do interior</span>
+<strong class="countdown__n" data-days>31/12</strong>
+<span class="countdown__unit" data-unit>é o prazo de 2026 para integrar o cadastro ao Sinter</span>
+</div>
+</div>
+<div class="cibx__nums">
+<div><b>2 de 167</b><span>municípios do Rio Grande do Norte haviam concluído a integração ao Sinter.</span><em>Agora RN e TCE-RN · set/2026</em></div>
+<div><b>12,9%</b><span>dos municípios de Santa Catarina conveniados tinham ao menos um imóvel ativo no CIB.</span><em>TCE-SC · out/2026</em></div>
+<div><b>223</b><span>municípios na Paraíba, com adesão e envio de dados ainda lentos.</span><em>Famup, TCE-PB e Receita Federal · out/2026</em></div>
+</div>
+<div class="cibx__how">
+<div><span class="n">01 · Implantação</span><h3>Do cadastro de hoje ao CIB</h3><p>Diagnóstico, saneamento, integração, conciliação e internalização do código na inscrição imobiliária.</p></div>
+<div><span class="n">02 · Manutenção mensal</span><h3>Cadastro e CIB batendo todo mês</h3><p>O convênio permite até 3 transmissores pessoa jurídica. A BzR pode ser um deles e prestar contas mensalmente.</p></div>
+<div><span class="n">03 · IA no mapa</span><h3>A casa nova não passa despercebida</h3><p>Visão computacional em ortofotos aponta edificações fora do cadastro e gera a lista de vistoria.</p></div>
+</div>
+<a class="cibx__more" href="cib.html">Ver tudo sobre o CIB/Sinter <span aria-hidden="true">→</span></a>
+</div>
+</section>
+
+<section id="recursos" class="wrap">
+<div class="sechead">
+<div><div class="kick"><span class="mk"></span>Recursos da plataforma</div><h2>Uma plataforma, todo o ciclo de gestão territorial.</h2></div>
+<div class="note">Oito módulos de sistema<br />em produção</div>
+</div>
+<div class="grid8">
+<div class="feat"><div class="n">01</div><h3>Mapa WebGIS</h3><p>Camadas, lotes, ortofoto, heatmap e mapas-base; navegação e busca por inscrição.</p></div>
+<div class="feat"><div class="n">02</div><h3>Dashboard municipal</h3><p>KPIs, gráficos, ranking por bairro e resumo de áreas.</p></div>
+<div class="feat"><div class="n">03</div><h3>Coleta em campo (BCI)</h3><p>Cadastro imobiliário com fotos e GPS. <b>Funciona offline.</b></p></div>
+<div class="feat"><div class="n">04</div><h3>Demandas</h3><p>Calendário e lista, prioridades, responsáveis e workflow de status.</p></div>
+<div class="feat"><div class="n">05</div><h3>Relatórios</h3><p>Relatórios de gestão e de técnicos, com gráficos exportáveis.</p></div>
+<div class="feat"><div class="n">06</div><h3>Auditoria</h3><p>Trilha completa de acessos e ações dos usuários.</p></div>
+<div class="feat"><div class="n">07</div><h3>Importação de dados</h3><p>Importar lotes e feições geográficas — polígonos, linhas e pontos.</p></div>
+<div class="feat"><div class="n">08</div><h3>Usuários e papéis</h3><p>Admin, coordenador e técnico, com permissões por papel.</p></div>
+</div>
+</section>
+
+<section id="modulos" class="mods">
+<div class="wrap">
+<div class="sechead">
+<div><div class="kick"><span class="mk"></span>Módulos municipais</div><h2>Dividido em módulos, do jeito que a prefeitura trabalha.</h2></div>
+<div class="note">Cada módulo com<br />situação das demandas</div>
+</div>
+<div class="modlist">
+<div class="mod"><div class="n">M1</div><h3>Gestão de Vias</h3><p>Pavimentação, sinalização, buracos e manutenção viária.</p><div class="states"><span class="st p">Pendente</span><span class="st a">Em andamento</span><span class="st c">Concluído</span></div></div>
+<div class="mod"><div class="n">M2</div><h3>Gestão de Iluminação</h3><p>Parque de iluminação pública, troca de luminárias, LED.</p><div class="states"><span class="st p">Pendente</span><span class="st a">Em andamento</span><span class="st c">Concluído</span></div></div>
+<div class="mod"><div class="n">M3</div><h3>Gestão Ambiental</h3><p>Arborização, APPs, licenciamento e fiscalização.</p><div class="states"><span class="st p">Pendente</span><span class="st a">Em andamento</span><span class="st c">Concluído</span></div></div>
+<div class="mod"><div class="n">M4</div><h3>Gestão de Drenagem</h3><p>Bocas de lobo, galerias e pontos de alagamento.</p><div class="states"><span class="st p">Pendente</span><span class="st a">Em andamento</span><span class="st c">Concluído</span></div></div>
+<div class="mod"><div class="n">M5</div><h3>Gestão de Resíduos</h3><p>Coleta seletiva, ecopontos e descarte irregular.</p><div class="states"><span class="st p">Pendente</span><span class="st a">Em andamento</span><span class="st c">Concluído</span></div></div>
+</div>
+<div class="extend"><span class="mk"></span>Novos módulos sob demanda da prefeitura</div>
+</div>
+</section>
+
+<section id="diferenciais" class="wrap">
+<div class="sechead">
+<div><div class="kick"><span class="mk"></span>Diferenciais</div><h2>Feito para o campo e para a gestão.</h2></div>
+<div class="note">Do técnico na rua<br />ao gabinete</div>
+</div>
+<div class="diff">
+<div class="dcard"><div class="n">01</div><h3>Offline-first</h3><p>Técnicos trabalham em campo <b>sem internet</b>; a sincronização acontece quando a conexão volta. Nada de retrabalho no fim do dia.</p></div>
+<div class="dcard"><div class="n">02</div><h3>Acesso por papel</h3><p>Admin, coordenador e técnico: <b>cada equipe vê e faz apenas o que lhe cabe</b> — com trilha de auditoria de tudo.</p></div>
+<div class="dcard"><div class="n">03</div><h3>Dados georreferenciados</h3><p>Tudo no mapa e integrável ao que a prefeitura já tem: <b>GeoServer, PostGIS, WMS, WFS e GeoJSON</b>.</p></div>
+<div class="dcard"><div class="n">04</div><h3>Identidade evolutiva</h3><p>Cores e tipografia centralizadas: a plataforma acompanha a <b>identidade visual do município</b> sem reescrever o sistema.</p></div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:0">
+<div class="sechead">
+<div><div class="kick"><span class="mk"></span>Como funciona</div><h2>Quatro passos, do dado bruto à decisão.</h2></div>
+</div>
+<div class="flow">
+<div class="step"><div class="n">1</div><h3>Importar a base</h3><p>Lotes e feições geográficas do município entram no mapa.</p></div>
+<div class="step"><div class="n">2</div><h3>Coletar em campo</h3><p>Equipes cadastram e abrem demandas direto do celular, offline.</p></div>
+<div class="step"><div class="n">3</div><h3>Acompanhar</h3><p>Gestão vê dashboard, relatórios e ranking por bairro.</p></div>
+<div class="step"><div class="n">4</div><h3>Auditar</h3><p>Trilha de acessos e ações garante rastreabilidade.</p></div>
+</div>
+</section>
+
+<section class="cta" id="contato">
+<div class="wrap in">
+<div><div class="kick"><span class="mk"></span>Próximo passo</div><h2>Leve o WebGIS para a sua cidade.<span class="cur"></span></h2></div>
+<div class="ctaside"><div class="ctaacts"><a class="btn onink" href="mailto:contato.bzrtech@gmail.com">Solicitar demonstração</a><a class="btn onwhite" href="https://wa.me/5583993454556?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20BzR%20WebGIS" target="_blank" rel="noopener">Falar no WhatsApp</a></div><a class="qr" href="https://wa.me/message/6VZVDWLSBSODN1" target="_blank" rel="noopener"><img src="assets/whatsapp-qr.svg" alt="QR code do WhatsApp da BzR Tech" width="104" height="104" /><span class="txt"><b>Aponte a câmera</b><span>WhatsApp BzR Tech</span></span></a></div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<div class="top">
+<div><div class="mark"><span class="bz">BzR</span><span class="flag"></span><span class="tag">Technology</span></div><p>Gestão geoespacial para prefeituras — projetos de geoprocessamento e demandas municipais em módulos.</p></div>
+<div><h4>Plataforma</h4><div class="col"><a href="index.html">Site BzR Technology</a><a href="cib.html">CIB/Sinter</a><a href="https://portifoliobzr.onrender.com/territorio" target="_blank" rel="noopener">Acessar plataforma</a><a href="#recursos">Recursos</a><a href="#modulos">Módulos</a><a href="#diferenciais">Diferenciais</a></div></div>
+<div><h4>Contato</h4><div class="col"><a href="https://wa.me/5583993454556" target="_blank" rel="noopener">WhatsApp +55 83 99345-4556</a><a href="mailto:contato.bzrtech@gmail.com">contato.bzrtech@gmail.com</a><a href="#contato">Solicitar demonstração</a><a href="https://wa.me/message/6VZVDWLSBSODN1" target="_blank" rel="noopener">QR do WhatsApp</a></div></div>
+</div>
+<div class="bot"><span>© 2026 BzR Technology</span><span>Gestão Geoespacial</span></div>
+</div>
+</footer>
+<a class="wa" href="https://wa.me/5583993454556?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20BzR%20WebGIS" target="_blank" rel="noopener"><span class="d"></span>WhatsApp<span class="num">+55 83 99345-4556</span></a>
+<script>
+(function () {
+  var el = document.querySelector("[data-deadline]");
+  if (!el) return;
+  var days = Math.ceil((new Date(el.dataset.deadline) - new Date()) / 86400000);
+  if (days > 0) {
+    el.querySelector("[data-days]").textContent = days;
+    el.querySelector("[data-unit]").textContent = (days === 1 ? "dia" : "dias") + " até 31 de dezembro de 2026";
+  } else {
+    el.querySelector("[data-label]").textContent = "O prazo passou. A obrigação continua.";
+    el.querySelector("[data-days]").textContent = "Todo mês";
+    el.querySelector("[data-days]").style.fontSize = "clamp(48px,6vw,80px)";
+    el.querySelector("[data-unit]").textContent = "cada mudança no imóvel precisa chegar ao Sinter";
+  }
+})();
+</script>
+</body>
+</html>

@@ -6,7 +6,9 @@ Site institucional da BzR Technology — software que vira hábito.
 
 Site estático, sem build — basta abrir `index.html` ou publicar a pasta em qualquer hospedagem (GitHub Pages, Netlify, Vercel).
 
-- `index.html` — página única (hero, tese, serviços, WebGIS, método, público, contato)
+- `index.html` — página principal (hero, tese, serviços, WebGIS, método, público, contato)
+- `cib.html` — página de Manutenção CIB/Sinter para prefeituras (conteúdo da revista Território nº 01)
+- `gestao-publica.html` — aba "Gestão pública": landing do BzR WebGIS (cópia do PortifolioBzR) com seção sobre o CIB
 - `css/style.css` — estilos; tokens de marca no `:root`
 - `js/main.js` — animações de entrada, contadores e o carregamento sob demanda do mapa WebGIS real (iframe do BzR Território)
 - `assets/` — logotipo (versões escura e branca), favicon, ícone de app e prévia do mapa WebGIS
