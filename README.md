@@ -8,8 +8,8 @@ Site estático, sem build — basta abrir `index.html` ou publicar a pasta em qu
 
 - `index.html` — página única (hero, tese, serviços, WebGIS, método, público, contato)
 - `css/style.css` — estilos; tokens de marca no `:root`
-- `js/main.js` — animações de entrada, contadores e o mapa WebGIS ilustrativo (canvas)
-- `assets/` — logotipo (versões escura e branca), favicon e ícone de app
+- `js/main.js` — animações de entrada, contadores e o carregamento sob demanda do mapa WebGIS real (iframe do BzR Território)
+- `assets/` — logotipo (versões escura e branca), favicon, ícone de app e prévia do mapa WebGIS
 
 ## Marca
 
@@ -20,7 +20,3 @@ Site estático, sem build — basta abrir `index.html` ou publicar a pasta em qu
 ## Publicação
 
 Publicado pelo GitHub Pages (branch `main`, pasta raiz) no domínio **https://bzr.tec.br**, definido no arquivo `CNAME`.
-
-## Antes de publicar
-
-- Troque o e-mail de contato em `index.html` (procure por `contato@seudominio.com.br`).
