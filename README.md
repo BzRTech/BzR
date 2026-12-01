@@ -21,7 +21,3 @@ Site estático, sem build — basta abrir `index.html` ou publicar a pasta em qu
 ## Publicação
 
 Publicado pelo GitHub Pages (branch `main`, pasta raiz) no domínio **https://bzr.tec.br**, definido no arquivo `CNAME`.
-
-## Antes de publicar
-
-- Troque o e-mail de contato em `index.html` (procure por `contato@seudominio.com.br`).
