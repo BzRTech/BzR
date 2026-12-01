@@ -293,35 +293,56 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   border-radius: 0 6px 0 0;
 }
 
-/* Destaque CIB na home */
-.destaque {
+/* ---------- Prefeituras · CIB (home) ---------- */
+.prefeitos { padding: var(--section) 0; background: var(--green); color: var(--white); }
+.prefeitos__grid {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 16px 32px;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(40px, 6vw, 80px);
   align-items: center;
-  margin-top: 24px;
-  padding: 24px 28px;
+}
+.prefeitos__grid > * { min-width: 0; }
+.prefeitos__title { margin-top: 24px; max-width: 18ch; font-size: clamp(36px, 5vw, 64px); }
+.prefeitos__title .sun { display: block; color: #ffd23f; }
+.prefeitos__lead { margin-top: 24px; max-width: 54ch; font-size: 18.5px; color: rgba(255, 255, 255, 0.85); }
+.prefeitos__lead strong { color: var(--white); font-weight: 500; }
+.prefeitos .btn--outline-light { border-color: rgba(255, 255, 255, 0.45); }
+
+.countdown {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--ink);
   color: var(--white);
-  text-decoration: none;
-  background: var(--green);
-  border-radius: 0 24px 0 0;
-  transition: background-color 0.2s;
+  border-radius: 0 36px 0 0;
 }
-.destaque:hover { background: var(--green-ink); }
-.destaque__tag {
-  padding: 6px 12px;
-  font: 500 12px var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink);
-  background: #ffd23f;
-  border-radius: 0 8px 0 0;
+.countdown__label { font: 500 12px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: #ffd23f; }
+.countdown__n { margin-top: 10px; font-size: clamp(88px, 11vw, 156px); font-weight: 600; letter-spacing: -0.06em; line-height: 0.88; }
+.countdown__n.is-text { font-size: clamp(48px, 6vw, 80px); line-height: 1; }
+.countdown__unit { font-size: 17px; color: rgba(255, 255, 255, 0.7); }
+
+.prefeitos__nums {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(56px, 7vw, 88px);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
 }
-.destaque__body strong { display: block; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
-.destaque__body span { display: block; margin-top: 2px; color: rgba(255, 255, 255, 0.8); font-size: 15.5px; }
-.destaque__cta { font-weight: 500; white-space: nowrap; }
-@media (max-width: 760px) {
-  .destaque { grid-template-columns: 1fr; justify-items: start; }
+.prefeitos__nums div { display: flex; flex-direction: column; gap: 8px; padding: 28px 28px 0 0; }
+.prefeitos__nums div + div { padding-left: 28px; border-left: 1px solid rgba(255, 255, 255, 0.2); }
+.prefeitos__nums strong { font-size: clamp(40px, 4.6vw, 60px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+.prefeitos__nums span { max-width: 30ch; color: rgba(255, 255, 255, 0.85); font-size: 15.5px; }
+.prefeitos__nums em { font: normal 11.5px var(--mono); color: rgba(255, 255, 255, 0.55); }
+
+.prefeitos__how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: clamp(48px, 6vw, 72px); }
+.prefeitos__how li { padding: 26px 26px 30px; background: rgba(0, 0, 0, 0.18); border-radius: 0 22px 0 0; }
+.prefeitos__how span { font: 500 12.5px var(--mono); color: #ffd23f; }
+.prefeitos__how h3 { margin: 12px 0 8px; font-size: 21px; letter-spacing: -0.02em; }
+.prefeitos__how p { color: rgba(255, 255, 255, 0.8); font-size: 15.5px; }
+
+@media (max-width: 860px) {
+  .prefeitos__grid, .prefeitos__nums, .prefeitos__how { grid-template-columns: 1fr; }
+  .prefeitos__nums div, .prefeitos__nums div + div { padding: 24px 0; border-left: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
 }
 
 /* ---------- WebGIS ---------- */
