@@ -13,7 +13,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bzr.tec.br/cib" />
   <meta property="og:locale" content="pt_BR" />
-  <meta property="og:image" content="https://bzr.tec.br/assets/logo-ink.png" />
+  <meta property="og:image" content="https://bzr.tec.br/assets/og-cib.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="O CPF do imóvel chegou — CIB e Sinter para prefeituras, prazo 31/12/2026" />
+  <meta property="og:site_name" content="BzR Technology" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="apple-touch-icon" href="assets/app-icon.svg" />
@@ -392,17 +397,76 @@
         <h2 id="diag-titulo" class="cta__title reveal">Comece pelo <span class="nw">diagnóstico.<span class="cursor cursor--sun" aria-hidden="true"></span></span></h2>
         <p class="cta__lead reveal">A BzR entrega um raio-x da base cadastral: quantos imóveis já estão prontos para o Sinter, quais precisam de correção e quanto tempo leva a integração.</p>
 
-        <figure class="win win--tilt diag reveal" aria-label="Modelo do relatório de diagnóstico">
-          <div class="win__bar"><span></span><span></span><span></span><em>bzr · relatório de diagnóstico — seu município</em></div>
-          <div class="win__body">
-            <div class="bar"><span>Imóveis prontos para o Sinter</span><i style="--w:55%"></i></div>
-            <div class="bar bar--sun"><span>Imóveis que precisam de correção</span><i style="--w:30%"></i></div>
-            <div class="bar bar--ink"><span>Prazo estimado de integração</span><i style="--w:40%"></i></div>
-          </div>
-          <figcaption class="win__note">modelo de entrega · valores definidos no diagnóstico</figcaption>
-        </figure>
+        <div class="diag-grid">
+          <figure class="win win--tilt diag reveal" aria-label="Modelo do relatório de diagnóstico">
+            <div class="win__bar"><span></span><span></span><span></span><em>bzr · relatório de diagnóstico — seu município</em></div>
+            <div class="win__body">
+              <div class="bar"><span>Imóveis prontos para o Sinter</span><i style="--w:55%"></i></div>
+              <div class="bar bar--sun"><span>Imóveis que precisam de correção</span><i style="--w:30%"></i></div>
+              <div class="bar bar--ink"><span>Prazo estimado de integração</span><i style="--w:40%"></i></div>
+            </div>
+            <figcaption class="win__note">modelo de entrega · valores definidos no diagnóstico</figcaption>
+          </figure>
+
+          <form class="form reveal" id="form-diagnostico" action="https://formsubmit.co/contato.bzrtech@gmail.com" method="POST">
+            <p class="form__title">Peça o diagnóstico do seu município</p>
+            <p class="form__sub">Retornamos pelo WhatsApp informado.</p>
+
+            <input type="hidden" name="_subject" value="Pedido de diagnóstico CIB/Sinter — site BzR" />
+            <input type="hidden" name="_next" value="https://bzr.tec.br/obrigado" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="Origem" value="bzr.tec.br/cib" />
+            <input class="form__honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="form__row">
+              <label>Nome<input type="text" name="Nome" required autocomplete="name" /></label>
+              <label>Cargo
+                <select name="Cargo" required>
+                  <option value="">Selecione</option>
+                  <option>Prefeito(a)</option>
+                  <option>Vice-prefeito(a)</option>
+                  <option>Secretário(a)</option>
+                  <option>Servidor(a) técnico(a)</option>
+                  <option>Outro</option>
+                </select>
+              </label>
+            </div>
+            <div class="form__row form__row--uf">
+              <label>Município<input type="text" name="Município" required /></label>
+              <label>UF<input type="text" name="UF" value="PB" maxlength="2" required /></label>
+            </div>
+            <div class="form__row">
+              <label>WhatsApp<input type="tel" name="WhatsApp" required autocomplete="tel" placeholder="(83) 9 0000-0000" /></label>
+              <label>E-mail<input type="email" name="email" autocomplete="email" /></label>
+            </div>
+            <div class="form__row">
+              <label>Imóveis urbanos (aprox.)
+                <select name="Imóveis">
+                  <option>Até 2 mil</option>
+                  <option>De 2 a 10 mil</option>
+                  <option>De 10 a 50 mil</option>
+                  <option>Mais de 50 mil</option>
+                  <option selected>Não sei</option>
+                </select>
+              </label>
+              <label>Situação no Sinter
+                <select name="Situação no Sinter">
+                  <option>Ainda não aderimos ao convênio</option>
+                  <option>Aderimos, mas não enviamos dados</option>
+                  <option>Já enviamos dados</option>
+                  <option selected>Não sei</option>
+                </select>
+              </label>
+            </div>
+            <label>Mensagem (opcional)<textarea name="Mensagem" rows="3"></textarea></label>
+
+            <button class="btn btn--green btn--lg form__send" type="submit">Enviar pedido</button>
+            <p class="form__lgpd">Usamos estes dados só para responder ao seu pedido. Nada de lista de e-mails.</p>
+          </form>
+        </div>
 
         <div class="cta__actions reveal">
+          <span class="cta__cmd">Prefere conversar agora?</span>
           <a class="btn btn--sun btn--lg" href="https://wa.me/5583993454556?text=Ol%C3%A1!%20Quero%20um%20diagn%C3%B3stico%20do%20cadastro%20imobili%C3%A1rio%20do%20meu%20munic%C3%ADpio%20para%20o%20CIB%2FSinter." target="_blank" rel="noopener">
             <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 7.6c.3-.3.8-.3 1 .1l.8 1.5c.2.3.1.7-.1 1l-.6.6c.5 1 1.3 1.8 2.3 2.3l.6-.6c.3-.3.7-.3 1-.1l1.5.8c.4.2.5.7.1 1l-.7.8c-.5.5-1.3.7-2 .4-2.2-.9-4-2.7-4.9-4.9-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg>
             Pedir diagnóstico no WhatsApp

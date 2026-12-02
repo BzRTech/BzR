@@ -13,7 +13,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bzr.tec.br/" />
   <meta property="og:locale" content="pt_BR" />
-  <meta property="og:image" content="https://bzr.tec.br/assets/logo-ink.png" />
+  <meta property="og:image" content="https://bzr.tec.br/assets/og-home.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="BzR Technology — Menos planilha, mais empresa." />
+  <meta property="og:site_name" content="BzR Technology" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="apple-touch-icon" href="assets/app-icon.svg" />
@@ -23,6 +28,33 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "BzR Technology",
+    "url": "https://bzr.tec.br/",
+    "logo": "https://bzr.tec.br/assets/logo-ink.png",
+    "image": "https://bzr.tec.br/assets/og-home.jpg",
+    "description": "Desenvolvimento de software sob medida, WebGIS e manutenção do cadastro imobiliário no CIB/Sinter para prefeituras.",
+    "slogan": "Menos planilha, mais empresa.",
+    "telephone": "+55-83-99345-4556",
+    "email": "contato.bzrtech@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "João Pessoa",
+      "addressRegion": "PB",
+      "addressCountry": "BR"
+    },
+    "areaServed": [
+      { "@type": "State", "name": "Paraíba" },
+      { "@type": "State", "name": "Pernambuco" }
+    ],
+    "founder": { "@type": "Person", "name": "Filipe Bezerra da Costa" },
+    "knowsAbout": ["WebGIS", "Geoprocessamento", "Cadastro Imobiliário Brasileiro (CIB)", "Sinter", "Cadastro Técnico Multifinalitário", "Planta Genérica de Valores", "Desenvolvimento de software"]
+  }
+  </script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -106,6 +138,7 @@
               <a class="btn btn--sun" href="https://wa.me/5583993454556?text=Ol%C3%A1!%20Quero%20um%20diagn%C3%B3stico%20do%20cadastro%20imobili%C3%A1rio%20do%20meu%20munic%C3%ADpio%20para%20o%20CIB%2FSinter." target="_blank" rel="noopener">Pedir diagnóstico do meu município</a>
               <a class="btn btn--outline-light" href="cib.html">Como a BzR resolve</a>
             </div>
+            <a class="prefeitos__form reveal" href="cib.html#diagnostico">ou preencha o formulário de diagnóstico <span aria-hidden="true">→</span></a>
           </div>
 
           <div class="countdown reveal" data-deadline="2026-12-31T23:59:59-03:00">
