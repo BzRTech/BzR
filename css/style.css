@@ -1105,7 +1105,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .sheet__ref { flex: none; width: 56px; padding: 9px 0; text-align: center; border-right: 1px solid var(--line); }
 .sheet__fx { flex: none; padding: 0 10px; font-style: italic; color: var(--muted); border-right: 1px solid var(--line); }
-.sheet__formula { min-width: 0; padding: 9px 12px; overflow-x: auto; white-space: nowrap; font: inherit; }
+.sheet__formula { min-width: 0; padding: 9px 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: inherit; }
 .sheet__grid {
   display: grid;
   grid-template-columns: 36px minmax(0, 1.5fr) minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.2fr);
@@ -1161,7 +1161,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 560px) {
   .sheet { font-size: 12.5px; }
   .sheet__title em { display: none; }
-  .sheet__grid { grid-template-columns: 28px minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 0.9fr) minmax(0, 1fr); }
+  .sheet__grid { grid-template-columns: 26px minmax(0, 1.2fr) minmax(0, 0.7fr) minmax(0, 0.85fr) minmax(0, 1.25fr); }
   .sheet__h, .sheet__cell { padding: 7px 6px; min-height: 32px; }
   .sheet__cell--erro { font-size: 12.5px; }
 }
