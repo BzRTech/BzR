@@ -34,22 +34,37 @@
 
   <main id="conteudo">
     <section class="aviso">
-      <div class="wrap">
-        <div class="term aviso__term" role="img" aria-label="Terminal: a página não foi encontrada">
-          <div class="term__bar"><span></span><span></span><span></span><em>bzr — zsh</em></div>
-          <pre class="term__body" aria-hidden="true"><span class="p">bzr ~ %</span> abrir esta-pagina
-<span class="x">✕</span> erro 404: página não encontrada
+      <div class="wrap notfound__grid">
+        <div>
+          <p class="label">Erro 404 · #N/D</p>
+          <h1 class="aviso__title">Planilha não encontrada.<span class="cursor" aria-hidden="true"></span></h1>
+          <p class="aviso__lead">Ou será que voltamos para a era da planilha? Calma: só esta página sumiu. O resto do site continua aqui, sem gambiarra.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--ink" href="/">Voltar ao início</a>
+            <a class="btn btn--green" href="/cib">CIB/Sinter para prefeituras</a>
+            <a class="btn btn--ghost" href="https://wa.me/5583993454556?text=Ol%C3%A1!%20Ca%C3%AD%20numa%20p%C3%A1gina%20que%20n%C3%A3o%20existe%20no%20site%20da%20BzR." target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 7.6c.3-.3.8-.3 1 .1l.8 1.5c.2.3.1.7-.1 1l-.6.6c.5 1 1.3 1.8 2.3 2.3l.6-.6c.3-.3.7-.3 1-.1l1.5.8c.4.2.5.7.1 1l-.7.8c-.5.5-1.3.7-2 .4-2.2-.9-4-2.7-4.9-4.9-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg> Chamar no WhatsApp</a>
+          </div>
+          <p class="notfound__dica">Dica: Ctrl+Z não funciona na internet.</p>
+        </div>
 
-<span class="p">bzr ~ %</span> <span class="cursor cursor--term"></span></pre>
-        </div>
-        <p class="label">Erro 404</p>
-        <h1 class="aviso__title">Essa página não existe<span class="cursor" aria-hidden="true"></span></h1>
-        <p class="aviso__lead">O link pode ter mudado ou estar incompleto. Escolha um caminho:</p>
-        <div class="hero__ctas">
-          <a class="btn btn--ink" href="/">Ir para o início</a>
-          <a class="btn btn--green" href="/cib">CIB/Sinter para prefeituras</a>
-          <a class="btn btn--ghost" href="/gestao-publica">Gestão pública</a>
-        </div>
+        <figure class="sheet" role="img" aria-label="Planilha de brincadeira: a fórmula PROCV procura esta página no site e devolve #N/D, o erro 404 das planilhas.">
+          <div class="sheet__title"><span class="sheet__icon">X</span>controle_FINAL_v3_agora-vai.xlsx<em>salvo há 3 anos</em></div>
+          <div class="sheet__bar">
+            <span class="sheet__ref">C4</span>
+            <span class="sheet__fx">fx</span>
+            <code class="sheet__formula">=PROCV("esta-página"; bzr.tec.br; 2; FALSO)</code>
+          </div>
+          <div class="sheet__grid">
+            <span class="sheet__h"></span><span class="sheet__h">A</span><span class="sheet__h">B</span><span class="sheet__h is-sel">C</span><span class="sheet__h">D</span>
+            <span class="sheet__h">1</span><span class="sheet__cell sheet__cell--head">página</span><span class="sheet__cell sheet__cell--head">status</span><span class="sheet__cell sheet__cell--head">resultado</span><span class="sheet__cell sheet__cell--head">obs.</span>
+            <span class="sheet__h">2</span><span class="sheet__cell">/</span><span class="sheet__cell">no ar</span><span class="sheet__cell sheet__cell--ok">✓</span><span class="sheet__cell"></span>
+            <span class="sheet__h">3</span><span class="sheet__cell">/cib</span><span class="sheet__cell">no ar</span><span class="sheet__cell sheet__cell--ok">✓</span><span class="sheet__cell"></span>
+            <span class="sheet__h is-sel">4</span><span class="sheet__cell">esta-página</span><span class="sheet__cell">???</span><span class="sheet__cell sheet__cell--erro">#N/D</span><span class="sheet__cell sheet__cell--nota">quem apagou?</span>
+            <span class="sheet__h">5</span><span class="sheet__cell">/gestao-publica</span><span class="sheet__cell">no ar</span><span class="sheet__cell sheet__cell--ok">✓</span><span class="sheet__cell"></span>
+            <span class="sheet__h">6</span><span class="sheet__cell"></span><span class="sheet__cell"></span><span class="sheet__cell"></span><span class="sheet__cell"></span>
+          </div>
+          <div class="sheet__tabs"><span class="is-on">Plan1</span><span>Plan2</span><span>NÃO MEXER</span><span>backup (2)</span></div>
+        </figure>
       </div>
     </section>
   </main>

@@ -1048,13 +1048,124 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- 404 e Obrigado ---------- */
 .aviso { padding: clamp(64px, 10vw, 128px) 0; min-height: 62vh; }
-.aviso__term { max-width: 520px; margin-bottom: 48px; }
 .aviso__title { margin: 18px 0 20px; max-width: 18ch; font-size: clamp(40px, 6vw, 76px); letter-spacing: -0.04em; }
 .aviso__lead { max-width: 48ch; font-size: 19px; color: var(--muted); }
 .aviso .hero__ctas { margin-top: 32px; }
 .aviso--ok { background: var(--green); color: var(--white); }
 .aviso--ok .aviso__lead { color: rgba(255, 255, 255, 0.85); }
 .aviso--ok .btn--outline-light { border-color: rgba(255, 255, 255, 0.45); }
+
+/* 404 · planilha de brincadeira */
+.notfound__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: center;
+}
+.notfound__grid > * { min-width: 0; }
+.notfound__dica { margin-top: 28px; font: 13px var(--mono); color: var(--muted); }
+
+.sheet {
+  margin: 0;
+  overflow: hidden;
+  background: var(--white);
+  border: 1.5px solid var(--ink);
+  border-radius: 0 22px 0 0;
+  font-size: 14px;
+  transform: rotate(1deg);
+}
+.sheet__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font: 500 13px var(--mono);
+  background: var(--green);
+  color: var(--white);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.sheet__title em { margin-left: auto; font-style: normal; font-weight: 400; color: rgba(255, 255, 255, 0.7); }
+.sheet__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px; height: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  background: var(--white);
+  border-radius: 0 6px 0 0;
+}
+.sheet__bar {
+  display: flex;
+  align-items: center;
+  border-bottom: 1.5px solid var(--ink);
+  font: 13px var(--mono);
+}
+.sheet__ref { flex: none; width: 56px; padding: 9px 0; text-align: center; border-right: 1px solid var(--line); }
+.sheet__fx { flex: none; padding: 0 10px; font-style: italic; color: var(--muted); border-right: 1px solid var(--line); }
+.sheet__formula { min-width: 0; padding: 9px 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: inherit; }
+.sheet__grid {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1.5fr) minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  background: #dfe3dd;
+  gap: 1px;
+}
+.sheet__h,
+.sheet__cell {
+  min-height: 36px;
+  padding: 8px 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: var(--white);
+}
+.sheet__h { display: grid; place-items: center; padding: 8px 0; font: 11.5px var(--mono); color: var(--muted); background: #f0f2ee; }
+.sheet__h.is-sel { color: var(--white); background: var(--green); }
+.sheet__cell--head { font-weight: 600; }
+.sheet__cell--ok { color: var(--green); font-weight: 600; text-align: center; }
+.sheet__cell--erro {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+  font: 600 14px var(--mono);
+  text-align: center;
+  background: var(--sun);
+  outline: 2.5px solid var(--green);
+  outline-offset: -1px;
+}
+.sheet__cell--erro::after {
+  content: "";
+  position: absolute;
+  right: -4px; bottom: -4px;
+  width: 7px; height: 7px;
+  background: var(--green);
+  border: 1.5px solid var(--white);
+}
+.sheet__cell--nota { position: relative; font-style: italic; color: var(--muted); }
+.sheet__cell--nota::before {
+  content: "";
+  position: absolute;
+  top: 0; right: 0;
+  border-top: 8px solid #e86b5f;
+  border-left: 8px solid transparent;
+}
+.sheet__tabs { display: flex; gap: 2px; padding: 0 10px; background: #f0f2ee; border-top: 1.5px solid var(--ink); font: 12px var(--mono); overflow: hidden; }
+.sheet__tabs span { padding: 7px 12px; color: var(--muted); white-space: nowrap; }
+.sheet__tabs .is-on { color: var(--ink); font-weight: 500; background: var(--white); border-bottom: 2px solid var(--green); }
+
+@media (max-width: 860px) {
+  .notfound__grid { grid-template-columns: 1fr; }
+  .sheet { transform: none; }
+}
+@media (max-width: 560px) {
+  .sheet { font-size: 12.5px; }
+  .sheet__title em { display: none; }
+  .sheet__grid { grid-template-columns: 26px minmax(0, 1.2fr) minmax(0, 0.7fr) minmax(0, 0.85fr) minmax(0, 1.25fr); }
+  .sheet__h, .sheet__cell { padding: 7px 6px; min-height: 32px; }
+  .sheet__cell--erro { font-size: 12.5px; }
+}
 
 /* ---------- Reveal ---------- */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
