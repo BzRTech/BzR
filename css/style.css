@@ -1128,9 +1128,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .sheet__cell--erro {
   position: relative;
   z-index: 1;
+  overflow: visible;
   font: 600 14px var(--mono);
   text-align: center;
-  background: #ffd23f;
+  background: var(--sun);
   outline: 2.5px solid var(--green);
   outline-offset: -1px;
 }
