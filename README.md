@@ -9,6 +9,9 @@ Site estático, sem build — basta abrir `index.html` ou publicar a pasta em qu
 - `index.html` — página principal (hero, tese, serviços, WebGIS, método, público, contato)
 - `cib.html` — página de Manutenção CIB/Sinter para prefeituras (conteúdo da revista Território nº 01)
 - `gestao-publica.html` — aba "Gestão pública": landing do BzR WebGIS (cópia do PortifolioBzR) com seção sobre o CIB
+- `404.html` e `obrigado.html` — página de erro e confirmação do formulário de diagnóstico
+- `assets/og-*.jpg` — imagens de compartilhamento (WhatsApp, LinkedIn) de cada página
+- `.github/workflows/manter-mapa-acordado.yml` — acessa o BzR Território no Render a cada 10 min (7h–23h) para o mapa não "dormir"
 - `css/style.css` — estilos; tokens de marca no `:root`
 - `js/main.js` — animações de entrada, contadores e o carregamento sob demanda do mapa WebGIS real (iframe do BzR Território)
 - `assets/` — logotipo (versões escura e branca), favicon, ícone de app e prévia do mapa WebGIS
@@ -22,3 +25,5 @@ Site estático, sem build — basta abrir `index.html` ou publicar a pasta em qu
 ## Publicação
 
 Publicado pelo GitHub Pages (branch `main`, pasta raiz) no domínio **https://bzr.tec.br**, definido no arquivo `CNAME`.
+
+O formulário de diagnóstico (`cib.html`) envia para o e-mail de contato via FormSubmit. No primeiro envio, o FormSubmit manda um e-mail de ativação; é preciso clicar no link para os pedidos começarem a chegar.
