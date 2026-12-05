@@ -1,0 +1,88 @@
+{
+  "resumo": [
+    {
+      "rotulo": "População residente",
+      "valor": "3.974.687",
+      "nota": "Paraíba · IBGE, Censo 2022",
+      "status": "publico"
+    },
+    {
+      "rotulo": "Municípios",
+      "valor": "223",
+      "nota": "Unidade de planejamento estadual",
+      "status": "publico"
+    },
+    {
+      "rotulo": "Pessoas com deficiência",
+      "valor": "334,6 mil",
+      "nota": "8,6% da população de 2 anos ou mais · Censo 2022 (amostra)",
+      "status": "publico"
+    },
+    {
+      "rotulo": "CREAS regionais",
+      "valor": "26",
+      "nota": "152 municípios atendidos, segundo o portal Paraíba + SUAS",
+      "status": "validar"
+    }
+  ],
+
+  "indicadores": [
+    {
+      "coluna": "populacao_2022",
+      "rotulo": "População residente (2022)",
+      "unidade": "pessoas",
+      "formato": "inteiro",
+      "fonte": "IBGE, Censo Demográfico 2022",
+      "status": "publico",
+      "descricao": "Contextualiza a demanda por município. Quando a coluna está vazia, a página busca o dado na API pública do IBGE.",
+      "ibge": { "agregado": 4709, "variavel": 93, "periodo": 2022 }
+    },
+    {
+      "coluna": "pct_indigena",
+      "rotulo": "Presença indígena (%)",
+      "unidade": "% da população",
+      "formato": "decimal",
+      "fonte": "IBGE, Censo Demográfico 2022",
+      "status": "publico",
+      "detalhe": { "coluna": "pop_indigena", "rotulo": "pessoas indígenas" },
+      "descricao": "Ajuda a planejar participação, acesso e adequação cultural. Não mede, sozinha, pobreza ou vulnerabilidade. Nesta demonstração está preenchida só para Marcação e Baía da Traição."
+    },
+    {
+      "coluna": "cras",
+      "rotulo": "CRAS no município",
+      "unidade": "unidades",
+      "formato": "inteiro",
+      "fonte": "SEDH-PB · CadSUAS / Censo SUAS",
+      "status": "sedh",
+      "descricao": "Quantidade de CRAS em funcionamento. Combinada com a população, mostra onde a rede é mais rarefeita."
+    },
+    {
+      "coluna": "familias_cadunico",
+      "rotulo": "Famílias no CadÚnico (agregado)",
+      "unidade": "famílias",
+      "formato": "inteiro",
+      "fonte": "SEDH-PB · CadÚnico, dado agregado por município",
+      "status": "sedh",
+      "descricao": "Total agregado por município, sem nenhum dado pessoal. Base para estimar demanda por serviços e busca ativa."
+    },
+    {
+      "coluna": "creas_regional",
+      "rotulo": "CREAS regional de referência",
+      "tipo": "categoria",
+      "fonte": "SEDH-PB · Paraíba + SUAS (regionalização)",
+      "status": "sedh",
+      "descricao": "A qual CREAS regional cada município está vinculado. Mostra a cobertura territorial e os municípios ainda sem referência."
+    }
+  ],
+
+  "equipamentos": {
+    "cores": {
+      "CRAS": "#008037",
+      "CREAS": "#0a0b0a",
+      "CREAS regional": "#e0a800",
+      "Acolhimento": "#3f6fd8",
+      "Centro POP": "#d9534f"
+    },
+    "cor_padrao": "#6b7280"
+  }
+}

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>(function(d){var f=null;try{f=localStorage.getItem("bzr-foco")}catch(e){}if(f==="1")d.setAttribute("data-foco","1")})(document.documentElement)</script>
 <title>Gestão pública — BzR WebGIS | BzR Technology</title>
 <meta name="description" content="WebGIS da BzR para gestão de projetos de geoprocessamento e das demandas municipais — mapa, campo e gestão, num só lugar." />
 <link rel="canonical" href="https://bzr.tec.br/gestao-publica" />
@@ -172,6 +173,23 @@ a.mark{color:var(--ink)}a.mark:hover{color:var(--ink)}
 .cibx h2 .y{color:#FFD23F}
 .cibx p.lead{font-size:18px;line-height:1.6;color:rgba(255,255,255,.85);max-width:56ch;margin:24px 0 0}
 .cibx .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.demo{padding-top:104px;padding-bottom:0}
+#recursos{padding-top:104px}
+.democard{display:grid;grid-template-columns:auto 1fr auto;gap:18px 32px;align-items:center;margin-top:28px;padding:28px 30px;background:var(--card);border:1px solid var(--line);border-radius:0 26px 0 0;color:var(--ink);transition:.16s}
+.democard:hover{border-color:var(--green-t);color:var(--ink);background:var(--card-2)}
+.democard__tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--deep);background:#FFD23F;padding:6px 11px;border-radius:0 8px 0 0;white-space:nowrap}
+.democard__body b{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em}
+.democard__body span{display:block;margin-top:4px;font-size:15px;color:var(--muted);max-width:62ch}
+.democard__cta{font-weight:600;color:var(--green-t);white-space:nowrap}
+.sitebar .prefs__btn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:4px 10px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:none;border:1px solid var(--line);border-radius:0 7px 0 0;cursor:pointer}
+.sitebar .prefs__btn:hover{color:var(--ink)}
+.sitebar .prefs__btn[aria-pressed="true"]{color:#fff;background:var(--green);border-color:var(--green)}
+.prefs__ico{width:7px;height:7px;background:currentColor;border-radius:0 3px 0 0}
+[data-foco="1"] *,[data-foco="1"] *::before,[data-foco="1"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+[data-foco="1"] .cur,[data-foco="1"] .proof,[data-foco="1"] .wa .num{display:none!important}
+[data-foco="1"] body{font-size:17px;line-height:1.75;letter-spacing:.01em}
+[data-foco="1"] :focus-visible{outline:3px solid var(--green-t);outline-offset:3px}
+@media(max-width:760px){.democard{grid-template-columns:1fr;justify-items:start}}
 .cibx + section{padding-top:104px}
 .btn.sun{background:#FFD23F;color:var(--deep)}.btn.sun:hover{background:#FFE27A;color:var(--deep)}
 .countdown{background:var(--paper);color:var(--ink);border-radius:0 34px 0 0;padding:32px 34px;display:flex;flex-direction:column;gap:6px}
@@ -199,7 +217,7 @@ a.mark{color:var(--ink)}a.mark:hover{color:var(--ink)}
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="in"><a href="index.html">BzR Technology</a><a class="on" href="gestao-publica.html">Gestão pública</a><a href="cib.html">CIB/Sinter</a></div></div>
+<div class="sitebar"><div class="in"><a href="index.html">BzR Technology</a><a class="on" href="gestao-publica.html">Gestão pública</a><a href="cib.html">CIB/Sinter</a><button type="button" class="prefs__btn" data-pref="foco" aria-pressed="false" title="Modo foco: menos movimento e distrações (TDAH)"><span class="prefs__ico" aria-hidden="true"></span><span>Foco</span></button></div></div>
 <header>
 <div class="in">
 <a class="mark" href="index.html" aria-label="BzR Technology — início"><span class="bz">BzR</span><span class="flag"></span><span class="tag">WebGIS</span></a>
@@ -249,6 +267,18 @@ a.mark{color:var(--ink)}a.mark:hover{color:var(--ink)}
 </div>
 <a class="cibx__more" href="cib.html">Ver tudo sobre o CIB/Sinter <span aria-hidden="true">→</span></a>
 </div>
+</section>
+
+<section id="demonstracoes" class="wrap demo">
+<div class="sechead">
+<div><div class="kick"><span class="mk"></span>Demonstrações</div><h2>Protótipos para conversar com dados de verdade.</h2></div>
+<div class="note">Feitos para cada<br />secretaria</div>
+</div>
+<a class="democard" href="territorios-humanos-pb/">
+<span class="democard__tag">Novo · SEDH-PB</span>
+<span class="democard__body"><b>Territórios Humanos PB</b><span>Painel geográfico dos 223 municípios da Paraíba: população, presença indígena, rede socioassistencial e indicadores da Secretaria, pronto para receber os dados reais.</span></span>
+<span class="democard__cta">Abrir demonstração →</span>
+</a>
 </section>
 
 <section id="recursos" class="wrap">
@@ -321,13 +351,14 @@ a.mark{color:var(--ink)}a.mark:hover{color:var(--ink)}
 <div class="wrap">
 <div class="top">
 <div><div class="mark"><span class="bz">BzR</span><span class="flag"></span><span class="tag">Technology</span></div><p>Gestão geoespacial para prefeituras — projetos de geoprocessamento e demandas municipais em módulos.</p></div>
-<div><h4>Plataforma</h4><div class="col"><a href="index.html">Site BzR Technology</a><a href="cib.html">CIB/Sinter</a><a href="https://portifoliobzr.onrender.com/territorio" target="_blank" rel="noopener">Acessar plataforma</a><a href="#recursos">Recursos</a><a href="#modulos">Módulos</a><a href="#diferenciais">Diferenciais</a></div></div>
+<div><h4>Plataforma</h4><div class="col"><a href="index.html">Site BzR Technology</a><a href="cib.html">CIB/Sinter</a><a href="territorios-humanos-pb/">Demonstração SEDH</a><a href="https://portifoliobzr.onrender.com/territorio" target="_blank" rel="noopener">Acessar plataforma</a><a href="#recursos">Recursos</a><a href="#modulos">Módulos</a><a href="#diferenciais">Diferenciais</a></div></div>
 <div><h4>Contato</h4><div class="col"><a href="https://wa.me/5583993454556" target="_blank" rel="noopener">WhatsApp +55 83 99345-4556</a><a href="mailto:contato.bzrtech@gmail.com">contato.bzrtech@gmail.com</a><a href="#contato">Solicitar demonstração</a><a href="https://wa.me/message/6VZVDWLSBSODN1" target="_blank" rel="noopener">QR do WhatsApp</a></div></div>
 </div>
 <div class="bot"><span>© 2026 BzR Technology</span><span>Gestão Geoespacial</span></div>
 </div>
 </footer>
 <a class="wa" href="https://wa.me/5583993454556?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20BzR%20WebGIS" target="_blank" rel="noopener"><span class="d"></span>WhatsApp<span class="num">+55 83 99345-4556</span></a>
+<script src="js/prefs.js" defer></script>
 <script>
 (function () {
   var el = document.querySelector("[data-deadline]");
