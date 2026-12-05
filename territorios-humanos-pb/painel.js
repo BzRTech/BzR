@@ -166,11 +166,16 @@
     });
 
     mapa = L.map("mapa", { scrollWheelZoom: false, zoomSnap: 0.25, attributionControl: true });
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+    var fundo = L.tileLayer(urlFundo(), {
       maxZoom: 18,
       subdomains: "abcd",
       attribution: "© OpenStreetMap · © CARTO"
     }).addTo(mapa);
+    // Modo escuro/foco trocados pelos botões do topo (js/prefs.js)
+    document.addEventListener("bzr:prefs", function () {
+      fundo.setUrl(urlFundo());
+      camadaMunicipios.setStyle(estilo);
+    });
 
     camadaMunicipios = L.geoJSON(malha, {
       style: estilo,
@@ -178,7 +183,7 @@
         var cod = f.properties.codigo_ibge;
         estado.camadas[cod] = l;
         l.on("click", function () { selecionar(cod, false); });
-        l.on("mouseover", function () { if (estado.selecionado !== cod) l.setStyle({ weight: 2, color: "#0a0b0a" }); });
+        l.on("mouseover", function () { if (estado.selecionado !== cod) l.setStyle({ weight: 2, color: escuro() ? "#eef0ec" : "#0a0b0a" }); });
         l.on("mouseout", function () { if (estado.selecionado !== cod) camadaMunicipios.resetStyle(l); });
       }
     }).addTo(mapa);
@@ -218,16 +223,23 @@
     return paleta[i];
   }
 
+  function escuro() { return document.documentElement.getAttribute("data-tema") === "escuro"; }
+  function foco() { return document.documentElement.getAttribute("data-foco") === "1"; }
+  function urlFundo() {
+    return "https://{s}.basemaps.cartocdn.com/" + (escuro() ? "dark_all" : "light_all") + "/{z}/{x}/{y}{r}.png";
+  }
+
   function estilo(f) {
     var cod = f.properties.codigo_ibge;
     var ind = estado.indicador;
     var cor = ind && estado._classes ? corDe(valor(cod, ind), estado._classes) : null;
     var sel = estado.selecionado === cod;
+    var dark = escuro();
     return {
-      color: sel ? "#0a0b0a" : "#ffffff",
+      color: sel ? (dark ? "#ffd23f" : "#0a0b0a") : (dark ? "#0e100e" : "#ffffff"),
       weight: sel ? 3 : 0.7,
-      fillColor: cor || "#dfe4de",
-      fillOpacity: cor ? 0.85 : 0.45
+      fillColor: cor || (dark ? "#3a3f3a" : "#dfe4de"),
+      fillOpacity: cor ? 0.85 : (dark ? 0.6 : 0.45)
     };
   }
 
@@ -312,7 +324,10 @@
     if (l) {
       camadaMunicipios.resetStyle(l);
       l.bringToFront();
-      if (centralizar) mapa.flyToBounds(l.getBounds(), { maxZoom: 10, duration: 0.6 });
+      if (centralizar) {
+        if (foco()) mapa.fitBounds(l.getBounds(), { maxZoom: 10 });
+        else mapa.flyToBounds(l.getBounds(), { maxZoom: 10, duration: 0.6 });
+      }
     }
     perfil(cod);
   }

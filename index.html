@@ -3,6 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    /* aplica modo escuro/foco salvos antes de desenhar a página */
+    (function (d) {
+      var t = null, f = null;
+      try { t = localStorage.getItem("bzr-tema"); f = localStorage.getItem("bzr-foco"); } catch (e) {}
+      if (!t && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) t = "escuro";
+      if (t === "escuro") d.setAttribute("data-tema", "escuro");
+      if (f === "1") d.setAttribute("data-foco", "1");
+    })(document.documentElement);
+  </script>
   <title>BzR Technology — Software que vira hábito</title>
   <meta name="description" content="Desenvolvimento de software sob medida e plataformas WebGIS que a sua equipe abre sozinha, todo dia. Menos planilha, mais empresa." />
   <meta name="theme-color" content="#008037" />
@@ -63,7 +73,8 @@
   <header class="nav" id="topo">
     <div class="wrap nav__inner">
       <a class="nav__logo" href="#topo" aria-label="BzR Technology — início">
-        <img src="assets/logo-ink.png" alt="BzR" width="1202" height="414" />
+        <img class="logo--claro" src="assets/logo-ink.png" alt="BzR" width="1202" height="414" />
+        <img class="logo--escuro" src="assets/logo-white.png" alt="BzR" width="1202" height="414" />
       </a>
       <nav class="nav__links" aria-label="Principal">
         <a href="#servicos">Serviços</a>
@@ -72,6 +83,13 @@
         <a href="gestao-publica.html">Gestão pública</a>
         <a href="cib.html">CIB/Sinter</a>
       </nav>
+      <div class="prefs" role="group" aria-label="Preferências de leitura">
+        <button type="button" class="prefs__btn" data-pref="tema" aria-pressed="false" aria-label="Usar modo escuro" title="Modo escuro (mais contraste)">
+          <svg class="prefs__lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="currentColor"/></svg>
+          <svg class="prefs__sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="prefs__btn prefs__btn--foco" data-pref="foco" aria-pressed="false" title="Modo foco: menos movimento e distrações (TDAH)"><span class="prefs__ico" aria-hidden="true"></span><span>Foco</span></button>
+      </div>
       <a class="btn btn--ink btn--sm" href="#contato">Fale com a gente</a>
     </div>
   </header>
@@ -374,6 +392,7 @@
         <a href="#metodo">Método</a>
         <a href="gestao-publica.html">Gestão pública</a>
         <a href="cib.html">CIB/Sinter</a>
+        <a href="territorios-humanos-pb/">Demonstração SEDH</a>
         <a href="#contato">Contato</a>
       </nav>
       <p class="footer__copy">© <span id="ano">2026</span> BzR Technology</p>
@@ -385,6 +404,7 @@
     <span class="wa-float__label">Fale no WhatsApp</span>
   </a>
 
+  <script src="js/prefs.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

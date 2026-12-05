@@ -16,6 +16,12 @@ Site estático, sem build — basta abrir `index.html` ou publicar a pasta em qu
 - `js/main.js` — animações de entrada, contadores e o carregamento sob demanda do mapa WebGIS real (iframe do BzR Território)
 - `assets/` — logotipo (versões escura e branca), favicon, ícone de app e prévia do mapa WebGIS
 
+## Acessibilidade
+
+- **Modo escuro** (botão de lua/sol no menu): mais contraste. Na primeira visita segue o tema do sistema; a escolha fica salva no navegador (`localStorage`, chave `bzr-tema`). As ilustrações (telas, planilha, calendário) continuam claras de propósito, como cartões impressos.
+- **Modo foco** (botão "Foco"), pensado para TDAH: tira animações, cursor piscando e elementos decorativos, aumenta o texto e o espaçamento e sublinha os links. Chave `bzr-foco`.
+- `js/prefs.js` liga os botões; um script curto no `<head>` de cada página aplica a escolha antes de desenhar, para não piscar.
+
 ## Marca
 
 - **O Bloco**: quadrado com um único canto arredondado, sempre o superior-direito (`border-radius: 0 .36em 0 0`). Sólido constrói; piscando, é o cursor.

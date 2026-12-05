@@ -9,6 +9,9 @@
   --white: #ffffff;
   --muted: #5b5e59;
   --line: rgba(10, 11, 10, 0.12);
+  --black: #0a0b0a;
+  --accent: #008037;
+  --mapa-fundo: #e9ede8;
   --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --wrap: 1320px;
@@ -33,11 +36,30 @@ a { color: var(--green-ink); }
 .chip--sedh { background: #e9ecf3; color: #3a4a6b; }
 
 /* Topo */
-.topo { background: var(--white); border-bottom: 1px solid var(--line); }
+.topo { position: sticky; top: 0; z-index: 1000; background: var(--white); border-bottom: 1px solid var(--line); }
 .topo__in { display: flex; align-items: center; gap: 16px; height: 64px; }
 .topo__logo img { display: block; height: 26px; width: auto; }
 .topo__para { font: 13px var(--mono); color: var(--muted); padding-left: 16px; border-left: 1px solid var(--line); }
-.topo__chip { margin-left: auto; }
+.topo__links { display: flex; gap: 22px; margin-left: auto; }
+.topo__links a { font-size: 14.5px; color: var(--muted); text-decoration: none; }
+.topo__links a:hover { color: var(--ink); }
+.intro__chip { margin-top: -4px; margin-bottom: 14px; }
+
+/* Bloco piscando, botões de preferência e WhatsApp (identidade BzR) */
+.cursor { display: inline-block; width: 0.5em; height: 0.72em; margin-left: 0.08em; background: var(--green); border-radius: 0 0.19em 0 0; animation: piscar 1.1s steps(1, end) infinite; }
+@keyframes piscar { 50% { opacity: 0; } }
+.prefs { display: flex; gap: 6px; }
+.prefs__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; min-width: 36px; padding: 0 10px; font: 500 12px var(--mono); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 0 10px 0 0; cursor: pointer; }
+.prefs__btn:hover { border-color: var(--ink); }
+.prefs__btn[aria-pressed="true"] { color: #fff; background: var(--green); border-color: var(--green); }
+.prefs__btn svg { width: 16px; height: 16px; }
+.prefs__sol, .logo--escuro { display: none !important; }
+[data-tema="escuro"] .prefs__lua, [data-tema="escuro"] .logo--claro { display: none !important; }
+[data-tema="escuro"] .prefs__sol, [data-tema="escuro"] .logo--escuro { display: block !important; }
+.prefs__ico { width: 9px; height: 9px; background: currentColor; border-radius: 0 3px 0 0; }
+.wa-float { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 1001; display: grid; place-items: center; width: 56px; height: 56px; color: #fff; background: var(--green); border-radius: 0 20px 0 0; }
+.wa-float:hover { background: var(--green-ink); }
+.wa-float svg { width: 24px; height: 24px; }
 
 /* Introdução */
 .intro { padding-top: clamp(32px, 5vw, 56px); padding-bottom: 24px; }
@@ -78,7 +100,7 @@ a { color: var(--green-ink); }
 }
 .mapa__info { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 0 16px 12px; font-size: 13px; color: var(--muted); }
 .mapa__info strong { color: var(--ink); font-weight: 500; }
-#mapa { height: 560px; background: #e9ede8; border-top: 1px solid var(--line); }
+#mapa { height: 560px; background: var(--mapa-fundo); border-top: 1px solid var(--line); }
 .mapa__rodape { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; padding: 10px 16px 12px; border-top: 1px solid var(--line); }
 .legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 12px; color: var(--muted); }
 .legenda__item { display: inline-flex; align-items: center; gap: 6px; }
@@ -114,13 +136,13 @@ a { color: var(--green-ink); }
 .sec-titulo { margin: 14px 0 28px; font-size: clamp(26px, 3.4vw, 40px); font-weight: 600; letter-spacing: -0.03em; }
 .perguntas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .perguntas article { padding: 20px; background: var(--white); border: 1px solid var(--line); border-radius: 0 18px 0 0; }
-.perguntas span { font: 12px var(--mono); color: var(--green-ink); }
+.perguntas span { font: 12px var(--mono); color: var(--accent); }
 .perguntas h3 { margin: 10px 0 8px; font-size: 18px; }
 .perguntas p { font-size: 14.5px; color: var(--muted); }
 
 .entregas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .entregas li { padding: 22px; background: var(--green); color: var(--white); border-radius: 0 22px 0 0; }
-.entregas__n { display: grid; place-items: center; width: 34px; height: 34px; font: 600 15px var(--mono); color: var(--ink); background: var(--sun); border-radius: 0 10px 0 0; }
+.entregas__n { display: grid; place-items: center; width: 34px; height: 34px; font: 600 15px var(--mono); color: var(--black); background: var(--sun); border-radius: 0 10px 0 0; }
 .entregas h3 { margin: 16px 0 8px; font-size: 20px; }
 .entregas p { font-size: 15px; color: rgba(255, 255, 255, 0.85); }
 .nota-suas { margin-top: 20px; max-width: 80ch; font-size: 15px; color: var(--muted); }
@@ -134,7 +156,7 @@ a { color: var(--green-ink); }
 .lgpd li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
 .lgpd strong { color: var(--ink); font-weight: 500; }
 
-.rodape { margin-top: clamp(48px, 7vw, 88px); padding: 28px 0 40px; background: var(--ink); color: rgba(255, 255, 255, 0.65); font-size: 13px; }
+.rodape { margin-top: clamp(48px, 7vw, 88px); padding: 28px 0 96px; background: var(--black); color: rgba(255, 255, 255, 0.65); font-size: 13px; }
 .rodape p + p { margin-top: 8px; }
 .rodape strong { color: var(--white); font-weight: 500; }
 .rodape a { color: var(--white); }
@@ -144,6 +166,37 @@ a { color: var(--green-ink); }
 .leaflet-tooltip.rotulo { font: 13px/1.35 var(--sans); padding: 6px 9px; border-radius: 0 8px 0 0; }
 .leaflet-popup-content { font: 13.5px/1.45 var(--sans); }
 
+/* Modo escuro */
+[data-tema="escuro"] {
+  color-scheme: dark;
+  --paper: #0e100e;
+  --white: #171a17;
+  --ink: #eef0ec;
+  --muted: #a6aba4;
+  --line: rgba(255, 255, 255, 0.14);
+  --accent: #4fbe7d;
+  --mint: #173322;
+  --mapa-fundo: #1b1e1b;
+}
+[data-tema="escuro"] .chip--publico { background: #173322; color: #7fd6a0; }
+[data-tema="escuro"] .chip--validar { background: #3a3110; color: #f3d36b; }
+[data-tema="escuro"] .chip--sedh { background: #232a3a; color: #aebde0; }
+[data-tema="escuro"] .perfil__aviso { color: #f3e2a6; background: #2c2710; border-color: #4a4120; }
+[data-tema="escuro"] .legenda__cor--vazio { background: repeating-linear-gradient(45deg, #2a2e2a 0 3px, #353a35 3px 6px); }
+[data-tema="escuro"] .rodape { background: #050605; border-top: 1px solid var(--line); }
+[data-tema="escuro"] a { color: var(--accent); }
+[data-tema="escuro"] .topo__links a { color: var(--muted); }
+[data-tema="escuro"] .leaflet-container { background: var(--mapa-fundo); }
+[data-tema="escuro"] .leaflet-bar a { background: #232723; color: var(--ink); border-color: #333833; }
+[data-tema="escuro"] .leaflet-control-attribution { background: rgba(14, 16, 14, 0.8) !important; color: var(--muted); }
+
+/* Modo foco (TDAH) */
+[data-foco="1"] *, [data-foco="1"] *::before, [data-foco="1"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+[data-foco="1"] .cursor, [data-foco="1"] .legenda-status, [data-foco="1"] .nota-suas { display: none !important; }
+[data-foco="1"] body { font-size: 17px; line-height: 1.75; letter-spacing: 0.01em; }
+[data-foco="1"] .intro__lead { max-width: 60ch; }
+[data-foco="1"] :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
 @media (max-width: 1080px) {
   .cards, .perguntas { grid-template-columns: repeat(2, 1fr); }
   .painel { grid-template-columns: 1fr; }
@@ -151,9 +204,10 @@ a { color: var(--green-ink); }
 @media (max-width: 720px) {
   .entregas, .validar { grid-template-columns: 1fr; }
   #mapa { height: 440px; }
-  .topo__para { display: none; }
+  .topo__para, .topo__links { display: none; }
+  .prefs { margin-left: auto; }
 }
 @media (max-width: 480px) {
   .cards, .perguntas { grid-template-columns: 1fr; }
-  .topo__chip { font-size: 10px; }
+  .prefs__btn--foco span:not(.prefs__ico) { display: none; }
 }

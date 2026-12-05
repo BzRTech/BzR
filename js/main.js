@@ -3,7 +3,8 @@
   "use strict";
 
   document.documentElement.classList.add("js");
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.getAttribute("data-foco") === "1";
 
   // Ano no rodapé
   var ano = document.getElementById("ano");
