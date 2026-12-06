@@ -1,12 +1,15 @@
 /* Deixa — demonstração da mesa na página do produto.
-   ▶ simula a trilha (sem áudio de música); os pads tocam sons sintetizados no navegador. */
+   ▶ toca uma trilha original (assets/audio/deixa-demo.mp3, gerada por tools/trilha-demo.py);
+   os pads tocam efeitos sintetizados no navegador; as deixas disparam no tempo da música. */
 (function () {
   "use strict";
 
   var demo = document.getElementById("dx-demo");
   if (!demo) return;
 
-  var DURACAO = 255; // 04:15
+  var DURACAO = 76.8; // 01:16, corrigida quando o arquivo carrega
+  // deixas programadas: [segundos, pad]
+  var DEIXAS = [[4, 0], [71, 3]];
   var wave = demo.querySelector("[data-dx-wave]");
   var seek = demo.querySelector("[data-dx-seek]");
   var elapsed = demo.querySelector("[data-dx-elapsed]");
@@ -36,60 +39,89 @@
     return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
   }
 
-  // ---------- trilha simulada ----------
-  var tocando = false, pos = 0, ultimo = 0, raf = 0, deixaFeita = false;
+  // ---------- trilha ----------
+  // <audio> e não Web Audio: carrega só no ▶ e toca até com o iPhone no silencioso
+  var musica = new Audio();
+  musica.preload = "none";
+  musica.src = "assets/audio/deixa-demo.mp3";
+  musica.setAttribute("playsinline", "");
+  musica.volume = 0.85;
+  musica.addEventListener("loadedmetadata", function () { if (isFinite(musica.duration)) DURACAO = musica.duration; });
+  musica.addEventListener("playing", function () { if (tocando) state.textContent = "EM CENA"; });
+  musica.addEventListener("waiting", function () { if (tocando) state.textContent = "CARREGANDO…"; });
+  musica.addEventListener("ended", function () { pausar(); voltarAoInicio(); });
+
+  var tocando = false, raf = 0, anterior = 0;
   var calmo = function () {
     return document.documentElement.getAttribute("data-foco") === "1" ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   };
 
+  function mostrar(pos) {
+    elapsed.textContent = mmss(pos);
+    seek.style.width = Math.min(100, pos / DURACAO * 100) + "%";
+  }
+
   function quadro(t) {
     if (!tocando) return;
-    if (ultimo) pos += (t - ultimo) / 1000;
-    ultimo = t;
-    if (pos >= DURACAO) { pausar(); pos = 0; }
-    // deixa programada aos 00:04: campainha ding-dong
-    if (!deixaFeita && pos >= 4) { deixaFeita = true; disparar(pads[0]); }
-    elapsed.textContent = mmss(pos);
-    seek.style.width = (pos / DURACAO * 100) + "%";
+    var pos = musica.currentTime;
+    // dispara as deixas cujo tempo a música acabou de passar
+    DEIXAS.forEach(function (d) { if (anterior < d[0] && pos >= d[0] && pos - d[0] < 1) disparar(pads[d[1]]); });
+    anterior = pos;
+    mostrar(pos);
     if (!calmo()) desenharOnda(t / 1000);
     raf = requestAnimationFrame(quadro);
   }
 
   function tocar() {
     tocando = true;
-    ultimo = 0;
+    anterior = musica.currentTime;
     demo.classList.add("is-playing");
     play.textContent = "❚❚";
     play.setAttribute("aria-pressed", "true");
     play.setAttribute("aria-label", "Pausar a demonstração");
-    state.textContent = "EM CENA";
+    state.textContent = musica.readyState >= 3 ? "EM CENA" : "CARREGANDO…";
+    var pr = musica.play();
+    if (pr && pr.catch) pr.catch(function () { pausar(); state.textContent = "TOQUE ▶ DE NOVO"; });
     raf = requestAnimationFrame(quadro);
   }
   function pausar() {
     tocando = false;
+    musica.pause();
     cancelAnimationFrame(raf);
     demo.classList.remove("is-playing");
     play.textContent = "▶";
     play.setAttribute("aria-pressed", "false");
     play.setAttribute("aria-label", "Tocar a demonstração");
-    state.textContent = pos > 0 ? "PAUSADO" : "PRONTO PARA ENTRAR EM CENA";
+    state.textContent = musica.currentTime > 0 ? "PAUSADO" : "PRONTO PARA ENTRAR EM CENA";
     desenharOnda(null);
+  }
+  function voltarAoInicio() {
+    try { musica.currentTime = 0; } catch (e) {}
+    anterior = 0;
+    mostrar(0);
+    state.textContent = "PRONTO PARA ENTRAR EM CENA";
   }
 
   play.addEventListener("click", function () {
-    audio(); // destrava o som agora, para a deixa dos 00:04 tocar no celular
+    audio(); // destrava os efeitos agora, para as deixas tocarem no celular
     tocando ? pausar() : tocar();
   });
   stop.addEventListener("click", pararTudo);
 
+  // clicar na barra pula para aquele ponto da música
+  seek.parentNode.addEventListener("click", function (e) {
+    if (!musica.readyState) return;
+    var r = seek.parentNode.getBoundingClientRect();
+    var pos = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * DURACAO;
+    musica.currentTime = pos;
+    anterior = pos;
+    mostrar(pos);
+  });
+
   function pararTudo() {
     pausar();
-    pos = 0;
-    deixaFeita = false;
-    elapsed.textContent = "00:00";
-    seek.style.width = "0";
-    state.textContent = "PRONTO PARA ENTRAR EM CENA";
+    voltarAoInicio();
     ativos.forEach(function (n) { try { n.stop(); } catch (e) {} });
     ativos = [];
     pads.forEach(function (p) { p.classList.remove("is-on"); });
