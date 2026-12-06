@@ -77,7 +77,10 @@
     desenharOnda(null);
   }
 
-  play.addEventListener("click", function () { tocando ? pausar() : tocar(); });
+  play.addEventListener("click", function () {
+    audio(); // destrava o som agora, para a deixa dos 00:04 tocar no celular
+    tocando ? pausar() : tocar();
+  });
   stop.addEventListener("click", pararTudo);
 
   function pararTudo() {
@@ -93,15 +96,63 @@
   }
 
   // ---------- efeitos sintetizados ----------
-  var ctx = null, ativos = [];
+  // No celular o navegador só libera o som dentro de um toque. Por isso o áudio é
+  // destravado no primeiro toque (▶, pad ou Parar tudo), e não na hora da deixa.
+  var ctx = null, ativos = [], destravado = false;
+
+  // WAV mudo de 0,1 s, gerado aqui para não carregar arquivo
+  function wavMudo() {
+    var n = 800, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+    function txt(o, t) { for (var k = 0; k < t.length; k++) v.setUint8(o + k, t.charCodeAt(k)); }
+    txt(0, "RIFF"); v.setUint32(4, 36 + n, true); txt(8, "WAVE"); txt(12, "fmt ");
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+    txt(36, "data"); v.setUint32(40, n, true);
+    for (var j = 0; j < n; j++) v.setUint8(44 + j, 128);
+    return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+  }
+
   function audio() {
     if (!ctx) {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       ctx = new AC();
     }
-    if (ctx.state === "suspended") ctx.resume();
+    if (!destravado) {
+      destravado = true;
+      // iPhone: sem isto, a chave do silencioso cala o Web Audio (o <audio> não é calado)
+      try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+      try {
+        var mudo = new Audio(wavMudo());
+        mudo.loop = true;
+        mudo.setAttribute("playsinline", "");
+        var pr = mudo.play();
+        if (pr && pr.catch) pr.catch(function () {});
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) mudo.pause(); else if (destravado) mudo.play().catch(function () {});
+        });
+      } catch (e) {}
+      // Safari antigo: tocar um buffer vazio dentro do toque destrava o contexto
+      var vazio = ctx.createBufferSource();
+      vazio.buffer = ctx.createBuffer(1, 1, 22050);
+      vazio.connect(ctx.destination);
+      vazio.start(0);
+    }
+    if (ctx.state !== "running") ctx.resume();
     return ctx;
+  }
+
+  // toca assim que o contexto estiver rodando (no celular ele pode demorar um instante)
+  function comAudio(fn) {
+    var c = audio();
+    if (!c) return;
+    if (c.state === "running") fn(c);
+    else c.resume().then(function () { fn(c); }, function () {});
+  }
+  // guarda o som para o Parar tudo e o esquece quando termina
+  function guardar(no) {
+    ativos.push(no);
+    no.onended = function () { var i = ativos.indexOf(no); if (i >= 0) ativos.splice(i, 1); };
   }
   function saida(c, vol) {
     var g = c.createGain();
@@ -118,7 +169,7 @@
     g.gain.exponentialRampToValueAtTime(0.0001, ini + dur);
     o.connect(g); g.connect(destino);
     o.start(ini); o.stop(ini + dur + 0.05);
-    ativos.push(o);
+    guardar(o);
   }
   function ruido(c, dur) {
     var buf = c.createBuffer(1, Math.floor(c.sampleRate * dur), c.sampleRate);
@@ -126,10 +177,11 @@
     for (var k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1;
     var s = c.createBufferSource();
     s.buffer = buf;
-    ativos.push(s);
+    guardar(s);
     return s;
   }
 
+  var DURACOES = { dingdong: 1.9, eletrica: 1.4, freio: 1.1, aplausos: 2.6 };
   var SONS = {
     dingdong: function (c, t) {
       var out = saida(c, 0.22);
@@ -167,9 +219,8 @@
   };
 
   function disparar(pad) {
-    var c = audio();
-    var dur = 1.2;
-    if (c && SONS[pad.dataset.fx]) dur = SONS[pad.dataset.fx](c, c.currentTime + 0.02);
+    var som = SONS[pad.dataset.fx], dur = DURACOES[pad.dataset.fx] || 1.2;
+    if (som) comAudio(function (c) { som(c, c.currentTime + 0.02); });
     pad.classList.add("is-on");
     clearTimeout(pad._t);
     pad._t = setTimeout(function () { pad.classList.remove("is-on"); }, dur * 1000);
