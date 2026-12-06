@@ -223,7 +223,7 @@
 .dx-player__name { display: block; margin: 6px 0 12px; font: 500 16px var(--dx-head); }
 .dx-wave { display: flex; align-items: center; justify-content: center; gap: 3px; height: 30px; }
 .dx-wave i { width: 3px; border-radius: 1px; background: #5d7041; transition: height 0.15s; }
-.dx-seek { height: 3px; margin: 12px 0 8px; background: #2a2f2a; border-radius: 2px; overflow: hidden; }
+.dx-seek { height: 3px; margin: 6px 0 2px; padding: 6px 0; box-sizing: content-box; background: #2a2f2a content-box; border-radius: 2px; cursor: pointer; }
 .dx-seek i { display: block; width: 0; height: 100%; background: var(--dx-lime); }
 .dx-times { display: flex; justify-content: space-between; font: 9px var(--mono); color: #818b85; }
 .dx-transport { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 12px; color: #a0a99e; font-size: 13px; }
