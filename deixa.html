@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    /* aplica modo escuro/foco salvos antes de desenhar a página */
+    (function (d) {
+      var t = null, f = null;
+      try { t = localStorage.getItem("bzr-tema"); f = localStorage.getItem("bzr-foco"); } catch (e) {}
+      if (!t && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) t = "escuro";
+      if (t === "escuro") d.setAttribute("data-tema", "escuro");
+      if (f === "1") d.setAttribute("data-foco", "1");
+    })(document.documentElement);
+  </script>
+  <title>Deixa — mesa de áudio para espetáculos | BzR Technology</title>
+  <meta name="description" content="Deixa é a mesa de áudio para Windows de quem cuida do som de peças, musicais, formaturas e eventos: trilha em ordem, efeitos ao vivo e deixas no tempo certo, sem internet." />
+  <meta name="theme-color" content="#0c0e11" />
+  <link rel="canonical" href="https://bzr.tec.br/deixa" />
+
+  <meta property="og:title" content="Deixa — Seu palco. Seu tempo. Cada deixa no lugar certo." />
+  <meta property="og:description" content="Mesa de áudio para espetáculos: trilha em ordem, efeitos ao vivo e deixas programadas. Para Windows, funciona sem internet." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bzr.tec.br/deixa" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:image" content="https://bzr.tec.br/assets/og-deixa.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Deixa — mesa de áudio para espetáculos" />
+  <meta property="og:site_name" content="BzR Technology" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/app-icon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/deixa.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Deixa",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "softwareVersion": "2.1",
+    "inLanguage": "pt-BR",
+    "description": "Mesa de áudio para espetáculos: sequência de músicas, efeitos sonoros ao vivo, deixas programadas e roteiro na mesma tela.",
+    "url": "https://bzr.tec.br/deixa",
+    "image": "https://bzr.tec.br/assets/og-deixa.jpg",
+    "author": { "@type": "Organization", "name": "BzR Technology", "url": "https://bzr.tec.br/" }
+  }
+  </script>
+</head>
+<body class="dx">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- NAV (BzR) -->
+  <header class="nav" id="topo">
+    <div class="wrap nav__inner">
+      <a class="nav__logo" href="index.html" aria-label="BzR Technology — início">
+        <img class="logo--claro" src="assets/logo-ink.png" alt="BzR" width="1202" height="414" />
+        <img class="logo--escuro" src="assets/logo-white.png" alt="BzR" width="1202" height="414" />
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="index.html#servicos">Serviços</a>
+        <a href="portfolio.html" aria-current="page">Portfólio</a>
+        <a href="gestao-publica.html">Gestão pública</a>
+        <a href="cib.html">CIB/Sinter</a>
+      </nav>
+      <div class="prefs" role="group" aria-label="Preferências de leitura">
+        <button type="button" class="prefs__btn" data-pref="tema" aria-pressed="false" aria-label="Usar modo escuro" title="Modo escuro (mais contraste)">
+          <svg class="prefs__lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="currentColor"/></svg>
+          <svg class="prefs__sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="prefs__btn prefs__btn--foco" data-pref="foco" aria-pressed="false" title="Modo foco: menos movimento e distrações (TDAH)"><span class="prefs__ico" aria-hidden="true"></span><span>Foco</span></button>
+      </div>
+      <a class="btn btn--ink btn--sm" href="#quero">Quero o Deixa</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <nav class="dx-crumb" aria-label="Você está em">
+      <div class="dx-wrap">
+        <a href="portfolio.html">Portfólio</a><span aria-hidden="true">/</span><strong>Deixa</strong>
+        <em>um produto BzR Technology</em>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="dx-hero">
+      <div class="dx-wrap">
+        <div class="dx-hero__top">
+          <p class="dx-logo reveal" aria-label="Deixa">d<b>eixa</b><span aria-hidden="true">●</span></p>
+          <p class="dx-eyebrow reveal">Controle de espetáculo · Windows</p>
+        </div>
+        <h1 class="dx-hero__title reveal">Seu palco. Seu tempo. <span>Cada deixa no lugar certo.</span></h1>
+        <p class="dx-hero__lead reveal">
+          A mesa de áudio de quem cuida do som de peças, musicais, formaturas e eventos.
+          A trilha em ordem, os efeitos na ponta dos dedos e as deixas disparando no tempo certo,
+          <strong>sem internet e sem susto</strong>.
+        </p>
+        <div class="dx-ctas reveal">
+          <a class="dx-btn dx-btn--lime" href="#quero">Quero o Deixa no meu espetáculo</a>
+          <a class="dx-btn" href="#como-funciona">Ver como funciona</a>
+        </div>
+        <ul class="dx-meta reveal" aria-label="Resumo">
+          <li>Windows 10 e 11</li>
+          <li>Funciona sem internet</li>
+          <li>Salva sozinho</li>
+          <li>Versão 2.1</li>
+        </ul>
+      </div>
+
+      <!-- Demonstração da tela do app -->
+      <div class="dx-wrap">
+        <figure class="dx-stage reveal">
+          <div class="dx-app" id="dx-demo" aria-label="Demonstração da mesa de operação do Deixa">
+            <aside class="dx-app__side" aria-hidden="true">
+              <span class="dx-app__brand">d<b>eixa</b><span>●</span></span>
+              <span class="dx-app__tag">CONTROLE DE ESPETÁCULO</span>
+              <span class="dx-app__nav is-on">▦ <em>Mesa de operação</em></span>
+              <span class="dx-app__nav">✎ <em>Roteiro</em></span>
+              <span class="dx-app__nav">☷ <em>Guia do espetáculo</em></span>
+              <span class="dx-app__saved">● <em>Áudio salvo neste computador</em></span>
+            </aside>
+
+            <div class="dx-app__main">
+              <div class="dx-app__head">
+                <span class="dx-app__crumb">Workspace <i>/</i> Formatura 9º ano</span>
+                <span class="dx-app__acts" aria-hidden="true"><span>≋ Equalizador</span><span>↗ Salvar backup</span></span>
+              </div>
+
+              <div class="dx-app__heading">
+                <div>
+                  <span class="dx-eyebrow">A CABINE É SUA</span>
+                  <strong class="dx-app__show">Formatura 9º ano</strong>
+                </div>
+                <button type="button" class="dx-app__panic" data-dx="stop">■ Parar tudo <kbd>Esc</kbd></button>
+              </div>
+
+              <div class="dx-app__grid">
+                <section class="dx-panel dx-seq" aria-label="Sequência do espetáculo">
+                  <div class="dx-panel__head"><h2>Sequência do espetáculo <span>04</span></h2><p>Uma trilha para cada momento.</p></div>
+                  <div class="dx-seq__label" aria-hidden="true"><span>ORDEM / MÚSICA</span><span>DURAÇÃO</span></div>
+                  <ol class="dx-seq__list">
+                    <li><b>01</b><span>Entrada dos formandos<small>2 deixas</small></span><time>03:42</time></li>
+                    <li class="is-sel"><b>02</b><span>Homenagem aos professores<small>1 deixa</small></span><time>04:15</time></li>
+                    <li><b>03</b><span>Juramento — fundo instrumental<small>sem deixas</small></span><time>02:08</time></li>
+                    <li><b>04</b><span>Valsa<small>sem deixas</small></span><time>05:31</time></li>
+                  </ol>
+                </section>
+
+                <section class="dx-panel dx-player" aria-label="Reprodução">
+                  <span class="dx-player__state"><i></i> <span data-dx-state>PRONTO PARA ENTRAR EM CENA</span></span>
+                  <div class="dx-record" aria-hidden="true"><span>d<i>●</i></span></div>
+                  <span class="dx-player__meta">FAIXA 02 DE 04</span>
+                  <strong class="dx-player__name">Homenagem aos professores</strong>
+                  <div class="dx-wave" data-dx-wave aria-hidden="true"></div>
+                  <div class="dx-seek" aria-hidden="true"><i data-dx-seek></i></div>
+                  <div class="dx-times"><span data-dx-elapsed>00:00</span><span>04:15</span></div>
+                  <div class="dx-transport">
+                    <span aria-hidden="true">Ⅰ◀</span>
+                    <button type="button" class="dx-play" data-dx="play" aria-pressed="false" aria-label="Tocar a demonstração">▶</button>
+                    <span aria-hidden="true">▶Ⅰ</span>
+                  </div>
+                </section>
+
+                <section class="dx-panel dx-fx" aria-label="Efeitos sonoros">
+                  <div class="dx-panel__head"><h2>Efeitos sonoros <span>04</span></h2><p>Dispare ao vivo, sem interromper a música.</p></div>
+                  <div class="dx-pads">
+                    <button type="button" class="dx-pad" data-fx="dingdong"><strong>Campainha ding-dong</strong><small>00:02</small><kbd>1</kbd></button>
+                    <button type="button" class="dx-pad" data-fx="eletrica"><strong>Campainha elétrica</strong><small>00:02</small><kbd>2</kbd></button>
+                    <button type="button" class="dx-pad" data-fx="freio"><strong>Freio de carro</strong><small>00:01</small><kbd>3</kbd></button>
+                    <button type="button" class="dx-pad" data-fx="aplausos"><strong>Aplausos</strong><small>00:03</small><kbd>4</kbd></button>
+                  </div>
+                </section>
+
+                <section class="dx-panel dx-cues" aria-label="Deixas programadas">
+                  <div class="dx-panel__head"><h2>Deixas programadas</h2><p>Automatize os detalhes da cena selecionada.</p></div>
+                  <ul class="dx-cues__list">
+                    <li><time>00:04</time><span>Tocar efeito · Campainha ding-dong</span></li>
+                    <li><time>04:10</time><span>Pausar música</span></li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+          </div>
+          <figcaption class="dx-stage__cap">
+            <span><i></i> Demonstração: toque o ▶ e os pads (ou as teclas 1 a 4). Os sons aqui são sintetizados no navegador.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- O PROBLEMA -->
+    <section class="dx-section dx-section--line">
+      <div class="dx-wrap dx-split">
+        <div>
+          <p class="dx-eyebrow reveal">Por que existe</p>
+          <h2 class="dx-title reveal">O som do espetáculo não pode depender de uma playlist.</h2>
+        </div>
+        <div class="dx-split__body">
+          <p class="reveal">
+            Na hora H, quem opera o som está com o notebook, um player qualquer e uma pasta de arquivos
+            com nomes confusos. A música errada entra, o efeito atrasa, a tela apaga no meio da cena.
+          </p>
+          <p class="reveal">
+            O Deixa organiza tudo isso numa única mesa: <strong>a ordem do espetáculo, os efeitos e as deixas</strong>,
+            prontos desde o ensaio. Na apresentação, é só dar o play.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECURSOS -->
+    <section class="dx-section" id="como-funciona" aria-labelledby="recursos-titulo">
+      <div class="dx-wrap">
+        <p class="dx-eyebrow reveal">A mesa</p>
+        <h2 id="recursos-titulo" class="dx-title reveal">Tudo o que a cabine precisa, numa tela só.</h2>
+
+        <div class="dx-feats">
+          <article class="dx-feat reveal">
+            <span class="dx-feat__ico" aria-hidden="true">▦</span>
+            <h3>Sequência do espetáculo</h3>
+            <p>Uma trilha para cada momento. Organize a ordem com as setas e, se quiser, deixe avançar automaticamente para a próxima.</p>
+          </article>
+          <article class="dx-feat dx-feat--violet reveal">
+            <span class="dx-feat__ico" aria-hidden="true">◉</span>
+            <h3>Efeitos ao vivo</h3>
+            <p>Pads coloridos para campainha, freio, aplausos e o que mais a cena pedir. Dispare com um clique ou pelas teclas 1 a 9, sem interromper a música.</p>
+          </article>
+          <article class="dx-feat dx-feat--sky reveal">
+            <span class="dx-feat__ico" aria-hidden="true">◷</span>
+            <h3>Deixas programadas</h3>
+            <p>Marque no tempo da música (mm:ss) o efeito que deve tocar ou o momento de pausar. As deixas seguem a música e respeitam a pausa.</p>
+          </article>
+          <article class="dx-feat dx-feat--amber reveal">
+            <span class="dx-feat__ico" aria-hidden="true">✎</span>
+            <h3>Roteiro ao lado da mesa</h3>
+            <p>Cole o texto da peça. Cada linha que começa com CENA vira uma divisão, e um clique na cena leva até ela, com letra ajustável.</p>
+          </article>
+          <article class="dx-feat dx-feat--rose reveal">
+            <span class="dx-feat__ico" aria-hidden="true">■</span>
+            <h3>Parar tudo</h3>
+            <p>Deu errado? <kbd>Esc</kbd> para todos os sons de uma vez. <kbd>Espaço</kbd> toca e pausa a trilha.</p>
+          </article>
+          <article class="dx-feat reveal">
+            <span class="dx-feat__ico" aria-hidden="true">≋</span>
+            <h3>Equalizador geral</h3>
+            <p>Ajuste graves e agudos para a caixa de som do lugar, com o som tocando. Vale para as músicas e para os efeitos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMATOS -->
+    <section class="dx-section dx-section--panel" aria-labelledby="formatos-titulo">
+      <div class="dx-wrap dx-split">
+        <div>
+          <p class="dx-eyebrow reveal">Qualquer arquivo</p>
+          <h2 id="formatos-titulo" class="dx-title reveal">Arrastou, entrou.</h2>
+          <p class="dx-lead reveal">
+            Arraste os arquivos para a mesa ou use <em>Abrir com › Deixa</em> no Windows. Formatos incomuns
+            e o áudio de vídeos são convertidos na importação, sem perda perceptível.
+          </p>
+        </div>
+        <div class="dx-formats reveal" aria-label="Formatos aceitos">
+          <div>
+            <span class="dx-formats__h">Entram como estão</span>
+            <ul><li>MP3</li><li>WAV</li><li>OGG</li><li>FLAC</li><li>M4A</li><li>OPUS</li><li>AAC</li></ul>
+          </div>
+          <div>
+            <span class="dx-formats__h">Convertidos automaticamente</span>
+            <ul class="is-conv"><li>WMA</li><li>AIFF</li><li>ALAC</li><li>AC3</li><li>AMR</li><li>AU</li></ul>
+          </div>
+          <div>
+            <span class="dx-formats__h">Áudio de vídeos</span>
+            <ul class="is-video"><li>MP4</li><li>MOV</li><li>AVI</li><li>WMV</li><li>MKV</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASSO A PASSO -->
+    <section class="dx-section" aria-labelledby="passos-titulo">
+      <div class="dx-wrap">
+        <p class="dx-eyebrow reveal">Guia do espetáculo</p>
+        <h2 id="passos-titulo" class="dx-title reveal">Do ensaio ao espetáculo.</h2>
+        <ol class="dx-steps">
+          <li class="reveal"><span>01</span><h3>Importe as músicas</h3><p>Os arquivos são copiados para dentro do Deixa. Pode apagar ou mover os originais.</p></li>
+          <li class="reveal"><span>02</span><h3>Prepare os efeitos</h3><p>Campainha e freio de carro já vêm prontos. Importe os seus e renomeie com dois cliques.</p></li>
+          <li class="reveal"><span>03</span><h3>Programe as deixas</h3><p>Selecione a faixa e marque o tempo de cada efeito ou pausa.</p></li>
+          <li class="reveal"><span>04</span><h3>Ensaie e entre em cena</h3><p>Faça um ensaio completo. Na apresentação, é espaço para tocar e Esc para parar.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TRANQUILIDADE -->
+    <section class="dx-section dx-section--line" aria-labelledby="calma-titulo">
+      <div class="dx-wrap dx-split">
+        <div>
+          <p class="dx-eyebrow reveal">Na cabine</p>
+          <h2 id="calma-titulo" class="dx-title reveal">Feito para não deixar ninguém na mão.</h2>
+        </div>
+        <ul class="dx-checks">
+          <li class="reveal"><strong>Sem internet.</strong> Roda inteiro no computador. O Wi-Fi do teatro pode cair à vontade.</li>
+          <li class="reveal"><strong>Salva sozinho.</strong> Projeto e áudios ficam na pasta Deixa-dados, ao lado do programa.</li>
+          <li class="reveal"><strong>Tela sempre acesa.</strong> Com o Deixa aberto, o computador não entra em suspensão nem apaga a tela.</li>
+          <li class="reveal"><strong>Leva para qualquer lugar.</strong> Salve um backup .zip com o espetáculo inteiro e abra em outro computador.</li>
+          <li class="reveal"><strong>Uma janela só.</strong> Abriu duas vezes sem querer? Os arquivos vão para a mesa que já está aberta.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ATALHOS -->
+    <section class="dx-section dx-section--panel" aria-labelledby="atalhos-titulo">
+      <div class="dx-wrap">
+        <p class="dx-eyebrow reveal">Atalhos</p>
+        <h2 id="atalhos-titulo" class="dx-title reveal">As mãos no teclado, os olhos no palco.</h2>
+        <dl class="dx-keys reveal">
+          <div><dt><kbd>Espaço</kbd></dt><dd>Toca e pausa a trilha</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd>Para todos os sons</dd></div>
+          <div><dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>Disparam os efeitos</dd></div>
+          <div><dt><kbd>2×</kbd> clique</dt><dd>Renomeia um efeito</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="dx-cta" id="quero" aria-labelledby="quero-titulo">
+      <div class="dx-wrap">
+        <p class="dx-eyebrow reveal">Próximo ato</p>
+        <h2 id="quero-titulo" class="dx-cta__title reveal">Quer o Deixa no seu próximo espetáculo?</h2>
+        <p class="dx-lead reveal">
+          Fale com a BzR. A gente envia o programa e ajuda a montar o primeiro espetáculo,
+          seja numa escola, numa igreja ou num grupo de teatro.
+        </p>
+        <div class="dx-ctas reveal">
+          <a class="dx-btn dx-btn--lime" href="https://wa.me/5583993454556?text=Ol%C3%A1!%20Vi%20o%20Deixa%20no%20site%20da%20BzR%20e%20quero%20usar%20no%20meu%20espet%C3%A1culo." target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+          <a class="dx-btn" href="mailto:contato.bzrtech@gmail.com?subject=Quero%20o%20Deixa">contato.bzrtech@gmail.com</a>
+        </div>
+        <p class="dx-cta__foot reveal"><b>●</b> Tudo pronto para o próximo ato. <span>Feito para quem cuida do som.</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <img class="footer__logo" src="assets/logo-white.png" alt="BzR Technology" width="1202" height="414" />
+      <p class="footer__tag">Software que vira hábito.</p>
+      <nav class="footer__links" aria-label="Rodapé">
+        <a href="index.html">Início</a>
+        <a href="portfolio.html">Portfólio</a>
+        <a href="gestao-publica.html">Gestão pública</a>
+        <a href="cib.html">CIB/Sinter</a>
+        <a href="index.html#contato">Contato</a>
+      </nav>
+      <p class="footer__copy">© <span id="ano">2026</span> BzR Technology</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/5583993454556?text=Ol%C3%A1!%20Vi%20o%20Deixa%20no%20site%20da%20BzR%20e%20quero%20saber%20mais." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp: (83) 99345-4556">
+    <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 7.6c.3-.3.8-.3 1 .1l.8 1.5c.2.3.1.7-.1 1l-.6.6c.5 1 1.3 1.8 2.3 2.3l.6-.6c.3-.3.7-.3 1-.1l1.5.8c.4.2.5.7.1 1l-.7.8c-.5.5-1.3.7-2 .4-2.2-.9-4-2.7-4.9-4.9-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg>
+    <span class="wa-float__label">Fale no WhatsApp</span>
+  </a>
+
+  <script src="js/prefs.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/deixa.js" defer></script>
+</body>
+</html>

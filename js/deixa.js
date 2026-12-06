@@ -1,0 +1,192 @@
+/* Deixa — demonstração da mesa na página do produto.
+   ▶ simula a trilha (sem áudio de música); os pads tocam sons sintetizados no navegador. */
+(function () {
+  "use strict";
+
+  var demo = document.getElementById("dx-demo");
+  if (!demo) return;
+
+  var DURACAO = 255; // 04:15
+  var wave = demo.querySelector("[data-dx-wave]");
+  var seek = demo.querySelector("[data-dx-seek]");
+  var elapsed = demo.querySelector("[data-dx-elapsed]");
+  var state = demo.querySelector("[data-dx-state]");
+  var play = demo.querySelector('[data-dx="play"]');
+  var stop = demo.querySelector('[data-dx="stop"]');
+  var pads = demo.querySelectorAll(".dx-pad");
+
+  // barras da onda
+  var alturas = [];
+  for (var i = 0; i < 38; i++) {
+    alturas.push(6 + Math.round(Math.abs(Math.sin(i * 0.7) * 16 + Math.sin(i * 1.9) * 7)));
+    wave.appendChild(document.createElement("i"));
+  }
+  var barras = wave.querySelectorAll("i");
+  function desenharOnda(t) {
+    for (var j = 0; j < barras.length; j++) {
+      var h = alturas[j];
+      if (t !== null) h = Math.max(4, h * (0.55 + 0.45 * Math.abs(Math.sin(t * 3 + j * 0.45))));
+      barras[j].style.height = h + "px";
+    }
+  }
+  desenharOnda(null);
+
+  function mmss(s) {
+    s = Math.floor(s);
+    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
+
+  // ---------- trilha simulada ----------
+  var tocando = false, pos = 0, ultimo = 0, raf = 0, deixaFeita = false;
+  var calmo = function () {
+    return document.documentElement.getAttribute("data-foco") === "1" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  };
+
+  function quadro(t) {
+    if (!tocando) return;
+    if (ultimo) pos += (t - ultimo) / 1000;
+    ultimo = t;
+    if (pos >= DURACAO) { pausar(); pos = 0; }
+    // deixa programada aos 00:04: campainha ding-dong
+    if (!deixaFeita && pos >= 4) { deixaFeita = true; disparar(pads[0]); }
+    elapsed.textContent = mmss(pos);
+    seek.style.width = (pos / DURACAO * 100) + "%";
+    if (!calmo()) desenharOnda(t / 1000);
+    raf = requestAnimationFrame(quadro);
+  }
+
+  function tocar() {
+    tocando = true;
+    ultimo = 0;
+    demo.classList.add("is-playing");
+    play.textContent = "❚❚";
+    play.setAttribute("aria-pressed", "true");
+    play.setAttribute("aria-label", "Pausar a demonstração");
+    state.textContent = "EM CENA";
+    raf = requestAnimationFrame(quadro);
+  }
+  function pausar() {
+    tocando = false;
+    cancelAnimationFrame(raf);
+    demo.classList.remove("is-playing");
+    play.textContent = "▶";
+    play.setAttribute("aria-pressed", "false");
+    play.setAttribute("aria-label", "Tocar a demonstração");
+    state.textContent = pos > 0 ? "PAUSADO" : "PRONTO PARA ENTRAR EM CENA";
+    desenharOnda(null);
+  }
+
+  play.addEventListener("click", function () { tocando ? pausar() : tocar(); });
+  stop.addEventListener("click", pararTudo);
+
+  function pararTudo() {
+    pausar();
+    pos = 0;
+    deixaFeita = false;
+    elapsed.textContent = "00:00";
+    seek.style.width = "0";
+    state.textContent = "PRONTO PARA ENTRAR EM CENA";
+    ativos.forEach(function (n) { try { n.stop(); } catch (e) {} });
+    ativos = [];
+    pads.forEach(function (p) { p.classList.remove("is-on"); });
+  }
+
+  // ---------- efeitos sintetizados ----------
+  var ctx = null, ativos = [];
+  function audio() {
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+  function saida(c, vol) {
+    var g = c.createGain();
+    g.gain.value = vol;
+    g.connect(c.destination);
+    return g;
+  }
+  function tom(c, freq, ini, dur, tipo, destino) {
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = tipo || "sine";
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, ini);
+    g.gain.exponentialRampToValueAtTime(1, ini + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, ini + dur);
+    o.connect(g); g.connect(destino);
+    o.start(ini); o.stop(ini + dur + 0.05);
+    ativos.push(o);
+  }
+  function ruido(c, dur) {
+    var buf = c.createBuffer(1, Math.floor(c.sampleRate * dur), c.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1;
+    var s = c.createBufferSource();
+    s.buffer = buf;
+    ativos.push(s);
+    return s;
+  }
+
+  var SONS = {
+    dingdong: function (c, t) {
+      var out = saida(c, 0.22);
+      tom(c, 659, t, 1.1, "sine", out); tom(c, 1318, t, 0.6, "sine", out);
+      tom(c, 523, t + 0.55, 1.4, "sine", out); tom(c, 1046, t + 0.55, 0.7, "sine", out);
+      return 1.9;
+    },
+    eletrica: function (c, t) {
+      var out = saida(c, 0.07);
+      for (var n = 0; n < 22; n++) tom(c, 1400 + (n % 2) * 90, t + n * 0.06, 0.06, "square", out);
+      return 1.4;
+    },
+    freio: function (c, t) {
+      var s = ruido(c, 1.1), f = c.createBiquadFilter(), g = c.createGain();
+      f.type = "bandpass"; f.Q.value = 9;
+      f.frequency.setValueAtTime(2600, t); f.frequency.exponentialRampToValueAtTime(900, t + 1.05);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+      s.connect(f); f.connect(g); g.connect(c.destination);
+      s.start(t);
+      return 1.1;
+    },
+    aplausos: function (c, t) {
+      var out = saida(c, 0.5);
+      for (var n = 0; n < 70; n++) {
+        var s = ruido(c, 0.03), f = c.createBiquadFilter(), g = c.createGain();
+        var at = t + Math.random() * 2.4, v = 0.15 + Math.random() * 0.35 * (1 - (at - t) / 3);
+        f.type = "bandpass"; f.frequency.value = 900 + Math.random() * 1600; f.Q.value = 0.8;
+        g.gain.setValueAtTime(v, at); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.03);
+        s.connect(f); f.connect(g); g.connect(out);
+        s.start(at);
+      }
+      return 2.6;
+    }
+  };
+
+  function disparar(pad) {
+    var c = audio();
+    var dur = 1.2;
+    if (c && SONS[pad.dataset.fx]) dur = SONS[pad.dataset.fx](c, c.currentTime + 0.02);
+    pad.classList.add("is-on");
+    clearTimeout(pad._t);
+    pad._t = setTimeout(function () { pad.classList.remove("is-on"); }, dur * 1000);
+  }
+
+  pads.forEach(function (p) { p.addEventListener("click", function () { disparar(p); }); });
+
+  // teclas 1–4 e Esc enquanto a demonstração está visível na tela
+  var visivel = false;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; }, { threshold: 0.4 }).observe(demo);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (!visivel || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    var n = parseInt(e.key, 10);
+    if (n >= 1 && n <= pads.length) { disparar(pads[n - 1]); }
+    else if (e.key === "Escape") { pararTudo(); }
+  });
+})();
