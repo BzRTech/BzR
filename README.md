@@ -9,8 +9,9 @@ Site estático, sem build — basta abrir `index.html` ou publicar a pasta em qu
 - `index.html` — página principal (hero, tese, serviços, WebGIS, método, público, contato)
 - `cib.html` — página de Manutenção CIB/Sinter para prefeituras (conteúdo da revista Território nº 01)
 - `gestao-publica.html` — aba "Gestão pública": landing do BzR WebGIS (cópia do PortifolioBzR) com seção sobre o CIB
-- `portfolio.html` — portfólio: Deixa, BzR Território (WebGIS) e CIB/Sinter, cada vitrine na identidade do próprio projeto
+- `portfolio.html` — portfólio: Deixa, SIDEB+, BzR Território (WebGIS) e CIB/Sinter, cada vitrine na identidade do próprio projeto
 - `deixa.html` — página do Deixa, mesa de áudio para espetáculos, na identidade do app (grafite + verde-limão `#d4f77a`, DM Sans + Space Grotesk) com menu e rodapé da BzR; `css/deixa.css` e `js/deixa.js` (demonstração da mesa: a trilha `assets/audio/deixa-demo.mp3` é uma composição original gerada por `tools/trilha-demo.py`, e os efeitos são sintetizados no navegador)
+- `sideb.html` — página do SIDEB+, sistema de gestão da rede municipal de ensino, na identidade do sistema (navy `#2E4974`, azul `#0974BA`, verde, amarelo e vermelho; Inter) com menu e rodapé da BzR; `css/sideb.css` e `js/sideb.js` (demonstração por perfil, com menus tirados do `navigationConfig` do SIDEB e números fictícios). Explica o sistema em vez de levar ao endereço de produção; as telas em `assets/sideb/` são prints reais da "Cidade Demonstração" (dados fictícios), tirados dos guias por perfil do repositório do SIDEB
 - `404.html` e `obrigado.html` — página de erro e confirmação do formulário de diagnóstico
 - `assets/og-*.jpg` — imagens de compartilhamento (WhatsApp, LinkedIn) de cada página
 - `.github/workflows/manter-mapa-acordado.yml` — acessa o BzR Território no Render a cada 10 min (7h–23h) para o mapa não "dormir"

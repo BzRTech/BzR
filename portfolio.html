@@ -14,12 +14,12 @@
     })(document.documentElement);
   </script>
   <title>Portfólio — o que já está rodando | BzR Technology</title>
-  <meta name="description" content="Produtos e plataformas feitos pela BzR Technology: o app Deixa para espetáculos, o WebGIS BzR Território para prefeituras e a manutenção do CIB/Sinter." />
+  <meta name="description" content="Produtos e plataformas feitos pela BzR Technology: o app Deixa para espetáculos, o SIDEB+ para redes municipais de ensino, o WebGIS BzR Território para prefeituras e a manutenção do CIB/Sinter." />
   <meta name="theme-color" content="#008037" />
   <link rel="canonical" href="https://bzr.tec.br/portfolio" />
 
   <meta property="og:title" content="Portfólio BzR — o que já está rodando." />
-  <meta property="og:description" content="Produtos e plataformas feitos pela BzR: Deixa, BzR Território e CIB/Sinter." />
+  <meta property="og:description" content="Produtos e plataformas feitos pela BzR: Deixa, SIDEB+, BzR Território e CIB/Sinter." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bzr.tec.br/portfolio" />
   <meta property="og:locale" content="pt_BR" />
@@ -36,7 +36,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -79,8 +79,9 @@
         </p>
         <ul class="pf-index reveal" aria-label="Projetos nesta página">
           <li><a href="#deixa"><span>01</span> Deixa <em>App desktop</em></a></li>
-          <li><a href="#territorio"><span>02</span> BzR Território <em>WebGIS</em></a></li>
-          <li><a href="#cib"><span>03</span> CIB/Sinter <em>Serviço contínuo</em></a></li>
+          <li><a href="#sideb"><span>02</span> SIDEB+ <em>Plataforma web</em></a></li>
+          <li><a href="#territorio"><span>03</span> BzR Território <em>WebGIS</em></a></li>
+          <li><a href="#cib"><span>04</span> CIB/Sinter <em>Serviço contínuo</em></a></li>
         </ul>
       </div>
     </section>
@@ -132,9 +133,53 @@
       </div>
     </section>
 
-    <!-- 02 · BZR TERRITÓRIO -->
-    <section class="pf pf--alt" id="territorio" aria-labelledby="pf-territorio">
+    <!-- 02 · SIDEB+ -->
+    <section class="pf pf--alt" id="sideb" aria-labelledby="pf-sideb">
       <div class="wrap pf__grid pf__grid--rev">
+        <a class="pf-shot pf-shot--sideb reveal" href="sideb.html" aria-label="Abrir a página do SIDEB+">
+          <span class="pf-sideb">
+            <span class="pf-sideb__top">
+              <img src="assets/sideb/logo.svg" alt="" width="776" height="165" />
+              <span class="pf-sideb__tag">Visão da rede</span>
+            </span>
+            <span class="pf-sideb__kpis">
+              <span style="--c:#13983D"><em>Frequência média</em><b>92,2%</b></span>
+              <span style="--c:#0974BA"><em>Aprovação</em><b>70%</b></span>
+              <span style="--c:#F9B047"><em>Diário em dia</em><b>2 de 4</b></span>
+            </span>
+            <span class="pf-sideb__chart">
+              <span class="pf-sideb__meta"></span>
+              <i style="height:72%;--c:#13983D"></i><i style="height:58%;--c:#F9B047"></i><i style="height:51%;--c:#F9B047"></i><i style="height:66%;--c:#13983D"></i><i style="height:47%;--c:#F9B047"></i><i style="height:55%;--c:#F9B047"></i><i style="height:61%;--c:#13983D"></i><i style="height:69%;--c:#13983D"></i><i style="height:57%;--c:#F9B047"></i><i style="height:74%;--c:#13983D"></i>
+            </span>
+            <span class="pf-sideb__foot">Acertos por descritor · meta 60%</span>
+          </span>
+        </a>
+
+        <div class="pf__info">
+          <p class="pf__kind reveal"><span>02</span> Plataforma · Gestão educacional</p>
+          <h2 id="pf-sideb" class="pf__title reveal">SIDEB+</h2>
+          <p class="pf__tagline reveal">A rede de ensino inteira, do diário da sala ao IDEB.</p>
+          <p class="pf__text reveal">
+            Sistema da Secretaria de Educação e das escolas do município: diário de turma com frequência
+            por aula, grade horária, simulados por descritor com leitura do cartão-resposta, IDEB
+            e o Painel da Rede, com cada perfil vendo só a escola ou a turma pela qual responde.
+          </p>
+          <dl class="pf__facts reveal">
+            <div><dt>Para quem</dt><dd>Secretarias municipais de educação, escolas e professores</dd></div>
+            <div><dt>Plataforma</dt><dd>Web · computador e celular</dd></div>
+            <div><dt>Situação</dt><dd>Em produção</dd></div>
+          </dl>
+          <ul class="tags reveal" aria-label="Tecnologias"><li>Django</li><li>React</li><li>PostgreSQL</li><li>OpenCV</li><li>AWS</li></ul>
+          <div class="pf__ctas reveal">
+            <a class="btn btn--ink" href="sideb.html">Conhecer o SIDEB+</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · BZR TERRITÓRIO -->
+    <section class="pf" id="territorio" aria-labelledby="pf-territorio">
+      <div class="wrap pf__grid">
         <a class="pf-shot pf-shot--map reveal" href="gestao-publica.html" aria-label="Abrir a página do BzR WebGIS">
           <span class="pf-shot__bar"><span class="bloco bloco--xs"></span> BzR Território</span>
           <picture>
@@ -145,7 +190,7 @@
         </a>
 
         <div class="pf__info">
-          <p class="pf__kind reveal"><span>02</span> Plataforma · WebGIS</p>
+          <p class="pf__kind reveal"><span>03</span> Plataforma · WebGIS</p>
           <h2 id="pf-territorio" class="pf__title reveal">BzR Território</h2>
           <p class="pf__tagline reveal">O território da cidade, em uma tela.</p>
           <p class="pf__text reveal">
@@ -167,9 +212,9 @@
       </div>
     </section>
 
-    <!-- 03 · CIB/SINTER -->
-    <section class="pf" id="cib" aria-labelledby="pf-cib">
-      <div class="wrap pf__grid">
+    <!-- 04 · CIB/SINTER -->
+    <section class="pf pf--alt" id="cib" aria-labelledby="pf-cib">
+      <div class="wrap pf__grid pf__grid--rev">
         <a class="pf-shot pf-shot--cib reveal" href="cib.html" aria-label="Abrir a página do CIB/Sinter">
           <span class="pf-cib">
             <span class="pf-cib__label">Cadastro Imobiliário Brasileiro</span>
@@ -184,7 +229,7 @@
         </a>
 
         <div class="pf__info">
-          <p class="pf__kind reveal"><span>03</span> Serviço · Gestão pública</p>
+          <p class="pf__kind reveal"><span>04</span> Serviço · Gestão pública</p>
           <h2 id="pf-cib" class="pf__title reveal">CIB/Sinter</h2>
           <p class="pf__tagline reveal">O cadastro imobiliário do município, em dia todo mês.</p>
           <p class="pf__text reveal">
@@ -232,6 +277,7 @@
       <nav class="footer__links" aria-label="Rodapé">
         <a href="index.html">Início</a>
         <a href="deixa.html">Deixa</a>
+        <a href="sideb.html">SIDEB+</a>
         <a href="gestao-publica.html">Gestão pública</a>
         <a href="cib.html">CIB/Sinter</a>
         <a href="#contato">Contato</a>
