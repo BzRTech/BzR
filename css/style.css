@@ -1387,8 +1387,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   padding: clamp(22px, 3vw, 32px);
   color: #eef2f8;
   background:
-    radial-gradient(600px 300px at 100% 0%, rgba(9, 116, 186, 0.5), transparent 60%),
-    linear-gradient(160deg, #2e4974, #15253b);
+    radial-gradient(600px 300px at 100% 0%, rgba(9, 116, 186, 0.4), transparent 60%),
+    linear-gradient(160deg, #16243a, #0d1524);
   font-family: "Inter", var(--sans);
 }
 .pf-sideb { display: grid; gap: 16px; }

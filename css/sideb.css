@@ -48,7 +48,7 @@
 .sb-wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
 
 /* ---------- Trilha ---------- */
-.sb-crumb { background: var(--sb-navy-2); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.sb-crumb { background: #0d1524; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
 .sb-crumb .sb-wrap { display: flex; align-items: center; gap: 12px; height: 48px; font: 12.5px var(--mono); color: #93a3bf; }
 .sb-crumb a { color: #93a3bf; text-decoration: none; }
 .sb-crumb a:hover { color: var(--sb-yellow); }
@@ -96,8 +96,8 @@
   overflow: hidden;
   color: #fff;
   background:
-    radial-gradient(1100px 520px at 88% -10%, rgba(9, 116, 186, 0.45), transparent 60%),
-    linear-gradient(160deg, #2e4974 0%, #1b2f4a 60%, #15253b 100%);
+    radial-gradient(1100px 520px at 88% -10%, rgba(9, 116, 186, 0.4), transparent 60%),
+    linear-gradient(160deg, #16243a 0%, #111c30 55%, #0d1524 100%);
 }
 .sb-hero .sb-eyebrow { color: var(--sb-yellow); }
 .sb-hero__top { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; }
