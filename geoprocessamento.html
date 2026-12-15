@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    /* aplica modo escuro/foco salvos antes de desenhar a página */
+    (function (d) {
+      var t = null, f = null;
+      try { t = localStorage.getItem("bzr-tema"); f = localStorage.getItem("bzr-foco"); } catch (e) {}
+      if (!t && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) t = "escuro";
+      if (t === "escuro") d.setAttribute("data-tema", "escuro");
+      if (f === "1") d.setAttribute("data-foco", "1");
+    })(document.documentElement);
+  </script>
+  <title>Geoprocessamento terceirizado para prefeituras | BzR Technology</title>
+  <meta name="description" content="O setor de geo da sua prefeitura, terceirizado: mapa, cadastro imobiliário e CIB em dia, todo mês, sem montar equipe nem comprar software." />
+  <meta name="theme-color" content="#008037" />
+  <link rel="canonical" href="https://bzr.tec.br/geoprocessamento" />
+
+  <meta property="og:title" content="O setor de geo da sua prefeitura, terceirizado. — BzR Technology" />
+  <meta property="og:description" content="Mapa, cadastro imobiliário e CIB em dia, todo mês, sem montar equipe nem comprar software." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bzr.tec.br/geoprocessamento" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:image" content="https://bzr.tec.br/assets/og-geo.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="O setor de geo da sua prefeitura, terceirizado — BzR Technology" />
+  <meta property="og:site_name" content="BzR Technology" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/app-icon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/geo.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Geoprocessamento terceirizado para prefeituras","serviceType":"Geoprocessamento, cadastro imobiliário e integração ao Sinter/CIB","url":"https://bzr.tec.br/geoprocessamento","areaServed":[{"@type":"State","name":"Paraíba"},{"@type":"State","name":"Pernambuco"}],"provider":{"@type":"Organization","name":"BzR Technology","url":"https://bzr.tec.br","email":"contato.bzrtech@gmail.com","telephone":"+55 83 99345-4556","address":{"@type":"PostalAddress","addressLocality":"João Pessoa","addressRegion":"PB","addressCountry":"BR"}}}</script>
+</head>
+<body class="page-cib page-geo">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- NAV -->
+  <header class="nav" id="topo">
+    <div class="wrap nav__inner">
+      <a class="nav__logo" href="index.html" aria-label="BzR Technology — início">
+        <img class="logo--claro" src="assets/logo-ink.png" alt="BzR" width="1202" height="414" />
+        <img class="logo--escuro" src="assets/logo-white.png" alt="BzR" width="1202" height="414" />
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#por-que">Por que terceirizar</a>
+        <a href="#servico">O serviço</a>
+        <a href="#rotina">A rotina</a>
+        <a href="#contratar">Contratação</a>
+      </nav>
+      <div class="prefs" role="group" aria-label="Preferências de leitura">
+        <button type="button" class="prefs__btn" data-pref="tema" aria-pressed="false" aria-label="Usar modo escuro" title="Modo escuro (mais contraste)">
+          <svg class="prefs__lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="currentColor"/></svg>
+          <svg class="prefs__sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="prefs__btn prefs__btn--foco" data-pref="foco" aria-pressed="false" title="Modo foco: menos movimento e distrações (TDAH)"><span class="prefs__ico" aria-hidden="true"></span><span>Foco</span></button>
+      </div>
+      <a class="btn btn--ink btn--sm" href="#diagnostico">Pedir diagnóstico</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- HERO (capa da revista) -->
+    <section class="geo-hero">
+      <div class="wrap">
+        <div class="geo-hero__grid">
+          <div>
+            <p class="label label--light reveal"><span class="bloco bloco--sm bloco--sun"></span> Serviço · geoprocessamento terceirizado</p>
+            <h1 class="geo-hero__title reveal">O setor de geo da sua prefeitura, <span class="g nw">terceirizado.<span class="cursor cursor--sun" aria-hidden="true"></span></span></h1>
+            <p class="geo-hero__lead reveal">Mapa, cadastro imobiliário e CIB em dia, todo mês, sem montar equipe nem comprar software.</p>
+            <div class="hero__ctas reveal">
+              <a class="btn btn--sun" href="#diagnostico">Começar pelo diagnóstico</a>
+              <a class="btn btn--outline-light" href="assets/material/bzr-geoprocessamento-terceirizado.pdf" download>Baixar a revista (PDF)</a>
+            </div>
+            <ul class="geo-hero__mini reveal">
+              <li>Dados da prefeitura, em formato aberto</li>
+              <li>Rotina documentada</li>
+              <li>Mensalidade por faixa de imóveis</li>
+            </ul>
+          </div>
+
+          <figure class="win win--tilt reveal" aria-label="Tela ilustrativa do painel do cadastro: 8.412 imóveis com CIB, 37 pendências, 126 enviados hoje, Sinter sincronizado na remessa 04">
+            <span class="selo" aria-hidden="true"><span><small>SERVIÇO</small><b>GEO</b></span></span>
+            <div class="win__bar"><span></span><span></span><span></span><em>bzr · painel do cadastro — Município Exemplo</em></div>
+            <div class="win__body painel">
+              <div class="kpis">
+                <div class="kpi kpi--mint"><span>com CIB</span><strong>8.412</strong></div>
+                <div class="kpi kpi--sun"><span>pendências</span><strong>37</strong></div>
+                <div class="kpi"><span>enviados hoje</span><strong>126</strong></div>
+              </div>
+              <div class="quadras quadras--sm" aria-hidden="true">
+                <div class="quadra"><i class="lt"></i><i class="lt n"></i><i class="lt"></i><i class="lt"></i><i class="lt"></i><i class="lt a"></i></div>
+                <div class="quadra"><i class="lt"></i><i class="lt"></i><i class="lt"></i><i class="lt n"></i><i class="lt"></i><i class="lt n"></i></div>
+                <div class="quadra"><i class="lt a"></i><i class="lt n"></i><i class="lt"></i><i class="lt"></i><i class="lt"></i><i class="lt n"></i></div>
+              </div>
+              <p class="toast toast--sinc"><span class="toast__ok">✓</span> <strong>Sinter sincronizado</strong> <code>remessa 04 · 1.284 imóveis</code><span class="sinc-bar" aria-hidden="true"></span></p>
+              <p class="cmd" aria-hidden="true"><em>bzr ~ %</em> sinter enviar --mes dezembro <span class="cursor"></span></p>
+            </div>
+            <figcaption class="win__note">tela ilustrativa · dados fictícios</figcaption>
+          </figure>
+        </div>
+
+        <nav class="sumario" aria-label="Nesta página">
+          <a href="#por-que"><span>01</span><b>Por que terceirizar</b><em>Setor próprio e serviço contratado, lado a lado.</em></a>
+          <a href="#rotina"><span>02</span><b>Um mês do serviço</b><em>O que a BzR faz e o que o gestor recebe.</em></a>
+          <a href="#contratar"><span>03</span><b>Como contratar</b><em>Três caminhos para chegar aos municípios.</em></a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 01 POR QUE TERCEIRIZAR -->
+    <section class="section" id="por-que" aria-labelledby="porque-titulo">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="label reveal">01 · Por que terceirizar</p>
+          <h2 id="porque-titulo" class="section__title reveal">A cidade muda todo dia. <span style="color:var(--accent)">Quem atualiza o mapa?</span></h2>
+          <p class="section__lead reveal">Todo município precisa de geoprocessamento. Nem todo município precisa montar um setor para isso.</p>
+        </div>
+
+        <p class="label reveal">Um janeiro qualquer no município (exemplo)</p>
+        <ol class="jan jan--claro reveal">
+          <li><span>sex</span><strong>02/01</strong>Lote desmembrado no Centro</li>
+          <li><span>seg</span><strong>05/01</strong>Casa nova num loteamento</li>
+          <li><span>qua</span><strong>07/01</strong>Imóvel vendido em cartório</li>
+          <li><span>sex</span><strong>09/01</strong>Galpão ampliado na saída da cidade</li>
+        </ol>
+        <p class="alerta reveal">Se ninguém registra, vira cadastro velho e IPTU que não entra.</p>
+
+        <table class="comparar reveal">
+          <caption>Setor de geoprocessamento próprio comparado ao setor terceirizado</caption>
+          <thead><tr><td></td><th scope="col">Setor próprio</th><th scope="col" class="nosso">Setor terceirizado</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Pessoal</th><td>Concurso ou contratação de técnico especializado</td><td class="nosso">Quem executa já trabalha com cadastro municipal</td></tr>
+            <tr><th scope="row">Software</th><td>Licenças, servidor e suporte por conta da prefeitura</td><td class="nosso">Plataforma incluída no serviço</td></tr>
+            <tr><th scope="row">Início</th><td>Depois de contratar, equipar e treinar</td><td class="nosso">Depois do diagnóstico da base atual</td></tr>
+            <tr><th scope="row">Troca de gestão</th><td>O conhecimento sai com a pessoa</td><td class="nosso">Rotina documentada, dados com a prefeitura</td></tr>
+            <tr><th scope="row">Custo</th><td>Fixo, com pessoal e estrutura</td><td class="nosso">Mensalidade por faixa de imóveis</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 02 QUEM SOMOS -->
+    <section class="section section--alt" id="quem-somos" aria-labelledby="somos-titulo">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="label reveal">02 · Quem somos</p>
+          <h2 id="somos-titulo" class="section__title reveal">Seu setor de geoprocessamento, <span style="color:var(--accent)">terceirizado.</span></h2>
+          <p class="section__lead reveal" style="max-width:62ch">A BzR Technology é uma empresa paraibana de geotecnologia e software, sediada em João Pessoa. Funcionamos como o setor de geoprocessamento da prefeitura: tratamos, validamos, integramos e mantemos os dados territoriais do município, sem que ele precise montar equipe, abrir concurso ou comprar software.</p>
+        </div>
+        <div class="frentes">
+          <div class="frente frente--green reveal"><small>GEO</small><h3>Geoprocessamento</h3><p>CTM, base cartográfica, topologia e qualidade do dado.</p></div>
+          <div class="frente frente--paper reveal"><small>DEV</small><h3>Software</h3><p>Sistemas web, integrações por API e painéis.</p></div>
+          <div class="frente frente--ink reveal"><small>AUTO</small><h3>Automação e IA</h3><p>Rotinas que validam e atualizam dados sem planilha.</p></div>
+        </div>
+        <p class="lema reveal">Menos planilha, mais território.</p>
+        <p class="label reveal" style="margin-top:clamp(40px,5vw,56px)">Como trabalhamos</p>
+        <ul class="principios reveal">
+          <li><strong>O dado é da prefeitura</strong> — base em formato aberto, sempre exportável.</li>
+          <li><strong>Tudo documentado</strong> — a rotina sobrevive à troca de equipe.</li>
+          <li><strong>Rotina, não mutirão</strong> — manutenção mensal no lugar de um recadastramento a cada década.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 03 O SERVIÇO -->
+    <section class="section" id="servico" aria-labelledby="servico-titulo">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="label reveal">03 · O serviço</p>
+          <h2 id="servico-titulo" class="section__title reveal">O que a BzR assume pela prefeitura.</h2>
+          <p class="section__lead reveal">Um contrato, vários módulos. O município liga só o que precisa — monte o pacote e peça a proposta.</p>
+        </div>
+
+        <figure class="win reveal">
+          <div class="win__bar"><span></span><span></span><span></span><em>bzr · módulos do município</em></div>
+          <ul class="win__body modulos modulos--liga">
+            <li><label><span><strong class="mod__t">Base cartográfica e CTM</strong><span class="mod__d">Lotes, quadras, logradouros e edificações sempre atualizados.</span></span><input type="checkbox" data-mod="Base cartográfica e CTM" checked /><span class="switch" aria-hidden="true"></span></label></li>
+            <li><label><span><strong class="mod__t">Cadastro imobiliário</strong><span class="mod__d">Inclusões, desmembramentos, ampliações e baixas em dia.</span></span><input type="checkbox" data-mod="Cadastro imobiliário" checked /><span class="switch" aria-hidden="true"></span></label></li>
+            <li><label><span><strong class="mod__t">CIB e Sinter</strong><span class="mod__d">Preparação, envio e conferência dos dados na Receita.</span></span><input type="checkbox" data-mod="CIB e Sinter" checked /><span class="switch" aria-hidden="true"></span></label></li>
+            <li><label><span><strong class="mod__t">Planta Genérica de Valores</strong><span class="mod__d">Apoio técnico à revisão da PGV.</span></span><input type="checkbox" data-mod="Planta Genérica de Valores" checked /><span class="switch" aria-hidden="true"></span></label></li>
+            <li><label><span><strong class="mod__t">Mapas e painéis</strong><span class="mod__d">WebGIS para Finanças, Planejamento e Obras.</span></span><input type="checkbox" data-mod="Mapas e painéis" checked /><span class="switch" aria-hidden="true"></span></label></li>
+            <li><label><span><strong class="mod__t">Capacitação</strong><span class="mod__d">Treinamento dos servidores que usam o cadastro.</span></span><input type="checkbox" data-mod="Capacitação" checked /><span class="switch" aria-hidden="true"></span></label></li>
+          </ul>
+        </figure>
+        <div class="pacote reveal">
+          <span class="pacote__resumo" id="pacote-resumo" aria-live="polite">6 de 6 módulos ligados</span>
+          <a class="btn btn--green" id="pacote-cta" href="https://wa.me/5583993454556?text=Ol%C3%A1!%20Quero%20uma%20proposta%20de%20geoprocessamento%20terceirizado%20da%20BzR." target="_blank" rel="noopener">Pedir proposta com estes módulos</a>
+        </div>
+
+        <div class="continua reveal">
+          <p class="label">O que continua com a prefeitura</p>
+          <ul>
+            <li>A propriedade dos dados, em formato aberto</li>
+            <li>A titularidade do convênio com a Receita</li>
+            <li>As decisões de lançamento e cobrança</li>
+            <li>A fiscalização do contrato e do serviço</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 A ROTINA -->
+    <section class="section section--alt" id="rotina" aria-labelledby="rotina-titulo">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="label reveal">04 · A rotina</p>
+          <h2 id="rotina-titulo" class="section__title reveal">Um mês do seu setor de geo terceirizado.</h2>
+        </div>
+
+        <figure class="win reveal" aria-label="Tela ilustrativa do painel do cadastro com movimentações do mês">
+          <div class="win__bar"><span></span><span></span><span></span><em>bzr · painel do cadastro — Município Exemplo</em></div>
+          <div class="win__body painel">
+            <div class="kpis">
+              <div class="kpi kpi--mint"><span>imóveis com CIB</span><strong>8.412</strong></div>
+              <div class="kpi kpi--sun"><span>pendências</span><strong>37</strong></div>
+              <div class="kpi"><span>alterações no mês</span><strong>126</strong></div>
+            </div>
+            <div class="painel__row">
+              <div class="quadras quadras--sm" aria-hidden="true">
+                <div class="quadra"><i class="lt"></i><i class="lt n"></i><i class="lt"></i><i class="lt"></i><i class="lt"></i><i class="lt a"></i></div>
+                <div class="quadra"><i class="lt"></i><i class="lt"></i><i class="lt"></i><i class="lt"></i><i class="lt n"></i><i class="lt n"></i></div>
+                <div class="quadra"><i class="lt a"></i><i class="lt n"></i><i class="lt"></i><i class="lt"></i><i class="lt"></i><i class="lt n"></i></div>
+              </div>
+              <ul class="mov">
+                <li class="mov__title">últimas movimentações</li>
+                <li><span class="pill pill--green">inclusão</span> lote 02.14.033</li>
+                <li><span class="pill pill--sun">alteração</span> unid. 01.07.112</li>
+                <li><span class="pill pill--gray">baixa</span> lote 03.02.009</li>
+                <li><span class="pill pill--mint">reativação</span> unid. 02.11.045</li>
+              </ul>
+            </div>
+          </div>
+          <figcaption class="win__note">tela ilustrativa · dados fictícios</figcaption>
+        </figure>
+
+        <p class="label ciclo__label reveal">O que acontece todo mês</p>
+        <ol class="ciclo">
+          <li class="reveal"><span>01</span><h3>Capturar</h3><p>ITBI, alvarás, habite-se e parcelamentos.</p></li>
+          <li class="reveal"><span>02</span><h3>Validar</h3><p>Geometria, topologia e atributos.</p></li>
+          <li class="reveal ciclo--sun"><span>03</span><h3>Transmitir</h3><p>Inclusões, alterações, baixas e reativações.</p></li>
+          <li class="reveal"><span>04</span><h3>Conciliar</h3><p>Base municipal e Sinter comparados.</p></li>
+          <li class="reveal ciclo--green"><span>05</span><h3>Prestar contas</h3><p>Relatório mensal ao gestor.</p></li>
+        </ol>
+
+        <div class="opera reveal">
+          <p class="label label--sun">Como operamos</p>
+          <h3>O convênio Sinter permite até 3 transmissores pessoa jurídica por município. A BzR pode ser um deles.</h3>
+          <p>O município continua titular do convênio e responsável pelo cadastro. A BzR opera a rotina, documenta cada envio e presta contas. <span class="src">Fonte: CNM, Nota Técnica nº 16/2026.</span></p>
+        </div>
+
+        <p class="note reveal"><span class="bloco bloco--sm"></span><span>A rotina roda na plataforma da BzR: o gestor acompanha o painel do cadastro e recebe o relatório do mês. <a href="gestao-publica.html">Conheça a plataforma →</a></span></p>
+      </div>
+    </section>
+
+    <!-- 05 POR ONDE COMEÇAR -->
+    <section class="section" id="cib" aria-labelledby="cib-titulo">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="label reveal">05 · Por onde começar</p>
+          <h2 id="cib-titulo" class="section__title reveal">O CIB é a primeira entrega do setor terceirizado.</h2>
+          <p class="section__lead reveal" style="max-width:58ch">O código nacional de cada imóvel nasce dos dados da prefeitura. O prazo legal vence na virada do ano, e a obrigação de manter os dados continua depois dele.</p>
+        </div>
+
+        <div class="nums">
+          <div class="num reveal">
+            <div class="waffle" data-total="100" data-on="63" role="img" aria-label="63 de 100 quadrados destacados"></div>
+            <div>
+              <strong class="num__big">3.501</strong>
+              <p>municípios do país já aderiram ao convênio Sinter, cerca de 63% do total.</p>
+              <span class="num__src">Receita Federal · 9 de novembro de 2026</span>
+            </div>
+          </div>
+          <div class="num reveal">
+            <div class="waffle" data-total="100" data-on="6" role="img" aria-label="6 de 100 quadrados destacados"></div>
+            <div>
+              <strong class="num__big">348</strong>
+              <p>haviam concluído o envio do cadastro, cerca de 6% do total.</p>
+              <span class="num__src">CNM · 16 de outubro de 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="label etapas__label reveal">Da base atual ao CIB, em cinco etapas</p>
+        <ol class="etapas reveal">
+          <li><span>01</span>Diagnóstico</li>
+          <li><span>02</span>Saneamento</li>
+          <li><span>03</span>Integração</li>
+          <li><span>04</span>Conciliação</li>
+          <li class="on"><span>05</span>CIB no sistema</li>
+        </ol>
+
+        <div class="pb reveal">
+          <div>
+            <p class="label label--sun">E na Paraíba?</p>
+            <strong class="pb__big">223</strong>
+            <span class="pb__sub">municípios na Paraíba</span>
+          </div>
+          <p>Em outubro, a Famup, o TCE-PB e a Receita Federal orientaram os gestores sobre a adesão. A BzR entra na etapa seguinte: preparar, enviar e manter os dados. <a href="cib.html" style="color:inherit">Entenda o CIB e o Sinter →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 QUEM CONDUZ -->
+    <section class="section section--alt" id="quem" aria-labelledby="quem-titulo">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="label reveal">06 · Perfil · quem conduz</p>
+          <h2 id="quem-titulo" class="section__title reveal">O engenheiro ambiental que aprendeu a programar.</h2>
+          <p class="section__lead reveal">Filipe Bezerra da Costa, fundador e CEO da BzR Technology, junta território, dados e software no mesmo trabalho.</p>
+        </div>
+        <div class="geo-quem">
+          <div class="cracha reveal">
+            <div class="cracha__furo" aria-hidden="true"></div>
+            <img src="assets/geo/filipe.webp" width="618" height="640" loading="lazy" alt="Filipe Bezerra da Costa" />
+            <strong>Filipe Bezerra da Costa</strong>
+            <small>Fundador e CEO · BzR Technology</small>
+            <span class="pill">João Pessoa · PB</span>
+          </div>
+          <div class="perfil reveal">
+            <p class="label">Trajetória</p>
+            <dl>
+              <div><dt>Formação</dt><dd>Engenharia Ambiental (UFPB) e Análise e Desenvolvimento de Sistemas (UNIESP)</dd></div>
+              <div><dt>Gestão pública</dt><dd>Líder Técnico de Geoprocessamento da Prefeitura de João Pessoa desde 2021</dd></div>
+              <div><dt>Campo</dt><dd>5 anos de operação com drone na gestão municipal</dd></div>
+              <div><dt>Projetos</dt><dd>CTM, PGV e topologia em municípios da Paraíba e de Pernambuco</dd></div>
+              <div><dt>Nuvem e IA</dt><dd>Certificações AWS Cloud Practitioner e AWS AI Practitioner</dd></div>
+            </dl>
+            <ul class="tags"><li>ArcGIS Pro</li><li>QGIS</li><li>PostGIS</li><li>GeoServer</li><li>React</li><li>Django</li><li>MapLibre</li><li>AWS</li><li>Drone</li><li>Visão computacional</li></ul>
+          </div>
+        </div>
+        <p class="direto reveal">Sem intermediário: a prefeitura fala direto com quem faz o serviço.</p>
+      </div>
+    </section>
+
+    <!-- 07 CONTRATAÇÃO -->
+    <section class="section" id="contratar" aria-labelledby="contratar-titulo">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="label reveal">07 · Com a Famup e os consórcios · proposta</p>
+          <h2 id="contratar-titulo" class="section__title reveal">Três caminhos para chegar aos municípios.</h2>
+        </div>
+        <ol class="caminhos">
+          <li class="reveal"><span class="caminhos__n">1</span><div><h3>Apresentação aos gestores</h3><p>Uma conversa curta, presencial ou on-line, sobre geo terceirizado e CIB.</p></div></li>
+          <li class="reveal"><span class="caminhos__n">2</span><div><h3>Município-piloto</h3><p>A Famup indica um município e a BzR começa pelo diagnóstico da base cadastral.</p></div></li>
+          <li class="reveal"><span class="caminhos__n">3</span><div><h3>Atendimento conjunto</h3><p>Municípios menores atendidos em grupo, por consórcio ou associação, com rotina e padrão únicos.</p></div></li>
+        </ol>
+
+        <div class="fase contrato reveal">
+          <p class="label">Como funciona a contratação</p>
+          <ul class="checks" style="margin-top:16px">
+            <li><span><strong>Implantação:</strong> valor fechado, definido após o diagnóstico.</span></li>
+            <li><span><strong>Rotina mensal:</strong> mensalidade conforme a faixa de imóveis.</span></li>
+            <li><span><strong>Contrato:</strong> cada município define o caminho com a sua procuradoria, pela Lei nº 14.133/2021.</span></li>
+          </ul>
+        </div>
+
+        <div class="revista reveal">
+          <a href="assets/material/bzr-geoprocessamento-terceirizado.pdf" download><img src="assets/geo/revista-capa.webp" width="620" height="876" loading="lazy" alt="Capa da revista Território: o setor de geo da sua prefeitura, terceirizado" /></a>
+          <div>
+            <p class="label">Território · edição digital · dezembro de 2026</p>
+            <h3>Leve a revista para a reunião.</h3>
+            <p>Oito páginas para o prefeito e o secretário: por que terceirizar, o que a BzR assume, a rotina do mês, o CIB e como contratar.</p>
+            <div class="hero__ctas">
+              <a class="btn btn--green" href="assets/material/bzr-geoprocessamento-terceirizado.pdf" download>Baixar o PDF (0,9 MB)</a>
+              <a class="btn btn--ghost" href="assets/material/bzr-geoprocessamento-terceirizado.pdf" target="_blank" rel="noopener">Abrir no navegador</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAGNÓSTICO -->
+    <section class="cta cib-cta" id="diagnostico" aria-labelledby="diag-titulo">
+      <div class="wrap">
+        <p class="label label--sun reveal">Próximo passo</p>
+        <h2 id="diag-titulo" class="cta__title reveal">Comece pelo <span class="nw">diagnóstico.<span class="cursor cursor--sun" aria-hidden="true"></span></span></h2>
+        <p class="cta__lead reveal">Um raio-x da base cadastral: quantos imóveis já estão prontos para o Sinter, o que precisa de correção e quanto tempo leva. Daí sai o valor fechado da implantação.</p>
+
+        <div class="diag-grid">
+          <figure class="win win--tilt diag reveal" aria-label="Modelo do relatório de diagnóstico">
+            <div class="win__bar"><span></span><span></span><span></span><em>bzr · relatório de diagnóstico — seu município</em></div>
+            <div class="win__body">
+              <div class="bar"><span>Imóveis prontos para o Sinter</span><i style="--w:55%"></i></div>
+              <div class="bar bar--sun"><span>Imóveis que precisam de correção</span><i style="--w:30%"></i></div>
+              <div class="bar bar--ink"><span>Prazo estimado de integração</span><i style="--w:40%"></i></div>
+            </div>
+            <figcaption class="win__note">modelo de entrega · valores definidos no diagnóstico</figcaption>
+          </figure>
+
+          <form class="form reveal" id="form-diagnostico" action="https://formsubmit.co/contato.bzrtech@gmail.com" method="POST">
+            <p class="form__title">Peça o diagnóstico do seu município</p>
+            <p class="form__sub">Retornamos pelo WhatsApp informado.</p>
+
+            <input type="hidden" name="_subject" value="Pedido de diagnóstico — Geo terceirizado — site BzR" />
+            <input type="hidden" name="_next" value="https://bzr.tec.br/obrigado" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="Origem" value="bzr.tec.br/geoprocessamento" />
+            <input type="hidden" name="Módulos de interesse" id="form-modulos" value="" />
+            <input class="form__honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="form__row">
+              <label>Nome<input type="text" name="Nome" required autocomplete="name" /></label>
+              <label>Cargo
+                <select name="Cargo" required>
+                  <option value="">Selecione</option>
+                  <option>Prefeito(a)</option>
+                  <option>Vice-prefeito(a)</option>
+                  <option>Secretário(a)</option>
+                  <option>Servidor(a) técnico(a)</option>
+                  <option>Consórcio ou associação</option>
+                  <option>Outro</option>
+                </select>
+              </label>
+            </div>
+            <div class="form__row form__row--uf">
+              <label>Município<input type="text" name="Município" required /></label>
+              <label>UF<input type="text" name="UF" value="PB" maxlength="2" required /></label>
+            </div>
+            <div class="form__row">
+              <label>WhatsApp<input type="tel" name="WhatsApp" required autocomplete="tel" placeholder="(83) 9 0000-0000" /></label>
+              <label>E-mail<input type="email" name="email" autocomplete="email" /></label>
+            </div>
+            <div class="form__row">
+              <label>Imóveis urbanos (aprox.)
+                <select name="Imóveis">
+                  <option>Até 2 mil</option>
+                  <option>De 2 a 10 mil</option>
+                  <option>De 10 a 50 mil</option>
+                  <option>Mais de 50 mil</option>
+                  <option selected>Não sei</option>
+                </select>
+              </label>
+              <label>Hoje, o geo da prefeitura é…
+                <select name="Situação do geo">
+                  <option>Não temos setor de geo</option>
+                  <option>Temos 1 técnico ou menos</option>
+                  <option>Temos um setor, mas sobrecarregado</option>
+                  <option>Empresa contratada</option>
+                  <option selected>Não sei</option>
+                </select>
+              </label>
+            </div>
+            <label>Mensagem (opcional)<textarea name="Mensagem" rows="3"></textarea></label>
+
+            <button class="btn btn--green btn--lg form__send" type="submit">Enviar pedido</button>
+            <p class="form__lgpd">Usamos estes dados só para responder ao seu pedido. Nada de lista de e-mails.</p>
+          </form>
+        </div>
+
+        <div class="cta__actions reveal">
+          <span class="cta__cmd">Prefere conversar agora?</span>
+          <a class="btn btn--sun btn--lg" href="https://wa.me/5583993454556?text=Ol%C3%A1!%20Quero%20o%20diagn%C3%B3stico%20da%20base%20cadastral%20(geoprocessamento%20terceirizado)." target="_blank" rel="noopener">
+            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 7.6c.3-.3.8-.3 1 .1l.8 1.5c.2.3.1.7-.1 1l-.6.6c.5 1 1.3 1.8 2.3 2.3l.6-.6c.3-.3.7-.3 1-.1l1.5.8c.4.2.5.7.1 1l-.7.8c-.5.5-1.3.7-2 .4-2.2-.9-4-2.7-4.9-4.9-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg>
+            Falar no WhatsApp
+          </a>
+          <span class="cta__cmd">(83) 99345-4556 · Filipe Bezerra, fundador e CEO · contato.bzrtech@gmail.com</span>
+        </div>
+
+        <div class="fontes">
+          <p class="label label--light">Fontes</p>
+          <p>Lei Complementar nº 214/2025, arts. 265 e 266 · Instrução Normativa RFB nº 2.275/2025 · CNM, Nota Técnica nº 16/2026 · Receita Federal, painel do Sinter (09/11/2026), e CNM (16/10/2026), via Observatório Evoluta · Famup, TCE-PB e Receita Federal, live sobre o CIB (27/10/2026). Telas ilustrativas com dados fictícios.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <img class="footer__logo" src="assets/logo-white.png" alt="BzR Technology" width="1202" height="414" />
+      <p class="footer__tag">Menos planilha, mais território.</p>
+      <nav class="footer__links" aria-label="Rodapé">
+        <a href="index.html">Início</a>
+        <a href="geoprocessamento.html">Geo terceirizado</a>
+        <a href="cib.html">CIB/Sinter</a>
+        <a href="gestao-publica.html">Gestão pública</a>
+        <a href="portfolio.html">Portfólio</a>
+        <a href="#diagnostico">Diagnóstico</a>
+      </nav>
+      <p class="footer__copy">© <span id="ano">2026</span> BzR Technology</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/5583993454556?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20do%20geoprocessamento%20terceirizado%20da%20BzR." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp: (83) 99345-4556">
+    <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 7.6c.3-.3.8-.3 1 .1l.8 1.5c.2.3.1.7-.1 1l-.6.6c.5 1 1.3 1.8 2.3 2.3l.6-.6c.3-.3.7-.3 1-.1l1.5.8c.4.2.5.7.1 1l-.7.8c-.5.5-1.3.7-2 .4-2.2-.9-4-2.7-4.9-4.9-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg>
+    <span class="wa-float__label">Fale no WhatsApp</span>
+  </a>
+
+  <script>
+    /* Monte o pacote: a proposta no WhatsApp e o formulário levam os módulos ligados. */
+    (function () {
+      var caixas = [].slice.call(document.querySelectorAll("[data-mod]"));
+      var cta = document.getElementById("pacote-cta"), resumo = document.getElementById("pacote-resumo"), campo = document.getElementById("form-modulos");
+      function atualizar() {
+        var on = caixas.filter(function (c) { return c.checked; }).map(function (c) { return c.getAttribute("data-mod"); });
+        resumo.textContent = on.length + " de " + caixas.length + " módulos ligados";
+        var msg = "Olá! Quero uma proposta de geoprocessamento terceirizado da BzR" + (on.length ? " com os módulos: " + on.join(", ") + "." : ".");
+        cta.href = "https://wa.me/5583993454556?text=" + encodeURIComponent(msg);
+        if (campo) campo.value = on.join(", ");
+      }
+      caixas.forEach(function (c) { c.addEventListener("change", atualizar); });
+      atualizar();
+    })();
+  </script>
+  <script src="js/prefs.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

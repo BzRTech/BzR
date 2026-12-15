@@ -7,6 +7,7 @@ Site institucional da BzR Technology — software que vira hábito.
 Site estático, sem build — basta abrir `index.html` ou publicar a pasta em qualquer hospedagem (GitHub Pages, Netlify, Vercel).
 
 - `index.html` — página principal (hero, tese, serviços, WebGIS, método, público, contato)
+- `geoprocessamento.html` — **serviço carro-chefe**: o setor de geo da prefeitura, terceirizado (conteúdo da revista Território, edição digital de dez/2026). Módulos que ligam e desligam montam a proposta no WhatsApp e no formulário de diagnóstico; `css/geo.css` (peças novas; o resto vem dos componentes da página do CIB); revista em `assets/material/bzr-geoprocessamento-terceirizado.pdf`; foto e capa em `assets/geo/`. Destaque no menu e no bloco "Para prefeituras" da home
 - `cib.html` — página de Manutenção CIB/Sinter para prefeituras (conteúdo da revista Território nº 01)
 - `gestao-publica.html` — aba "Gestão pública": landing do BzR WebGIS (cópia do PortifolioBzR) com seção sobre o CIB
 - `portfolio.html` — portfólio: Deixa, SIDEB+, BzR Território (WebGIS) e CIB/Sinter, cada vitrine na identidade do próprio projeto
