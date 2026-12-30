@@ -1,0 +1,252 @@
+/* BzR Technology — só da página inicial. Usa os tokens e peças de style.css. */
+
+@property --x { syntax: "<percentage>"; inherits: true; initial-value: 58%; }
+
+.home { --section: clamp(72px, 9vw, 128px); }
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.home h1, .home h2 { text-wrap: balance; }
+.home p { text-wrap: pretty; }
+.home .section__title { margin-top: 0; letter-spacing: -0.04em; }
+
+/* Botões: resposta ao toque; o "levantar" só com mouse */
+.home .btn { transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s var(--ease-out); }
+.home .btn:hover { transform: none; }
+.home .btn:active { transform: scale(0.97); }
+
+/* ---------- Abertura ---------- */
+.home .hero { padding: clamp(40px, 5vw, 72px) 0 clamp(56px, 7vw, 96px); }
+.abre {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 32px clamp(24px, 3vw, 40px);
+  align-items: end;
+}
+.home .hero__title { margin: 0; font-size: clamp(42px, 6.3vw, 88px); letter-spacing: -0.04em; }
+.home .hero__lead { max-width: 40ch; font-size: 19px; line-height: 1.5; }
+.home .hero__ctas { margin-top: 28px; }
+.abre .hero__ctas .btn { padding-inline: 20px; }
+
+/* ---------- Comparador planilha/sistema ---------- */
+.vira { --x: 58%; margin: clamp(36px, 4vw, 56px) 0 0; animation: virar 1.5s var(--ease-in-out) 0.6s backwards; }
+.vira.is-solta { animation: none; }
+@keyframes virar { from { --x: 0%; } }
+
+.vira__palco {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 36px 0 0;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.vira__lado { user-select: none; -webkit-user-select: none; }
+.vira__planilha { color: #33362f; font: 14.5px/1.3 Calibri, Carlito, Arial, sans-serif; border: 1px solid #c9cdc6; border-radius: 0 36px 0 0; }
+.vira__sistema {
+  position: absolute;
+  inset: 0;
+  background: var(--black);
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.3;
+  clip-path: inset(0 calc(100% - var(--x)) 0 0);
+}
+.vira__l {
+  display: grid;
+  grid-template-columns: 48px 1.15fr 1.1fr 0.9fr 0.9fr;
+  align-items: stretch;
+  height: 56px;
+}
+.vira__l > * { display: flex; align-items: center; min-width: 0; padding: 0 16px; white-space: nowrap; overflow: hidden; font-style: normal; }
+.vira__cab { height: 44px; }
+
+.vira__planilha .vira__l > * { border-right: 1px solid #d5d9d2; border-bottom: 1px solid #d5d9d2; }
+.vira__planilha .vira__cab > *, .vira__planilha i { justify-content: center; padding: 0; background: #eceeea; color: #5b5e59; }
+.vira__planilha .erro { color: #b3261e; justify-content: center; }
+.vira__planilha .vira__l:nth-child(5) span:last-child { background: #fff06b; font-weight: 700; }
+.vira__planilha .vira__l:nth-child(3) span:nth-child(4) { background: #fbd9d3; }
+
+.vira__sistema .vira__l + .vira__l { border-top: 1px solid var(--line-light); }
+.vira__sistema .vira__cab { color: rgba(255, 255, 255, 0.72); font-size: 14px; }
+.vira__sistema .vira__l:not(.vira__cab) span:nth-child(2) { font-weight: 600; }
+.vira__sistema .vira__l:not(.vira__cab) i::before { content: ""; width: 14px; height: 14px; border-radius: 0 5px 0 0; background: #3ccf75; }
+.vira__sistema .vira__l:has(.sit--anda) i::before { background: none !important; box-shadow: inset 0 0 0 2px #3ccf75; }
+.vira__sistema .vira__l:has(.sit--tarde) i::before { background: var(--sun) !important; }
+.sit--ok { color: #6fdd9a; }
+.sit--tarde { color: var(--sun); }
+
+.vira__linha { position: absolute; inset: 0; transform: translateX(var(--x)); pointer-events: none; }
+.vira__linha::before { content: ""; position: absolute; inset: 0 auto 0 -1.5px; width: 3px; background: var(--green); }
+.vira__linha b {
+  position: absolute;
+  left: -24px; bottom: 61px; /* na célula vazia da coluna C */
+  display: grid;
+  place-items: center;
+  width: 48px; height: 48px;
+  background: var(--green);
+  color: #fff;
+  border-radius: 0 17px 0 0;
+  transition: transform 0.16s var(--ease-out);
+}
+.vira__linha svg { width: 24px; height: 24px; }
+.vira__palco:has(.vira__range:active) b { transform: scale(0.94); }
+
+.vira__range {
+  position: absolute;
+  top: 0; left: -24px;
+  width: calc(100% + 48px);
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.vira__range::-webkit-slider-thumb { -webkit-appearance: none; width: 48px; height: 480px; }
+.vira__range::-moz-range-thumb { width: 48px; height: 480px; border: 0; }
+.vira__palco:has(.vira__range:focus-visible) { outline: 3px solid var(--accent); outline-offset: 4px; }
+.vira figcaption { margin-top: 14px; font-size: 15px; color: var(--ink); }
+.vira figcaption span { color: var(--muted); }
+
+/* ---------- Prefeituras ---------- */
+.home .prefeitos__title { margin-top: 0; max-width: 16ch; font-size: clamp(38px, 5.4vw, 72px); letter-spacing: -0.04em; }
+.home :is(.prefeitos__lead, .prefeitos__nums span, .prefeitos__how p) { color: #fff; }
+.home .prefeitos__form { font: 500 16px var(--sans); color: #fff; text-underline-offset: 4px; }
+.home .countdown__label { font: 500 16px var(--sans); letter-spacing: 0; text-transform: none; }
+.home .countdown__n { letter-spacing: -0.04em; }
+.home .countdown__unit { color: rgba(255, 255, 255, 0.8); }
+
+.prefeitos__base {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 48px clamp(40px, 6vw, 80px);
+  margin-top: clamp(64px, 8vw, 112px);
+}
+.home .prefeitos__how { display: block; margin: 0; }
+.home .prefeitos__how li { padding: 0 0 32px; background: none; border-radius: 0; }
+.home .prefeitos__how li:last-child { padding-bottom: 0; }
+.home .prefeitos__how h3 { margin: 0 0 10px; font-size: clamp(24px, 2.5vw, 32px); }
+.home .prefeitos__how p { max-width: 56ch; font-size: 17px; }
+.prefeitos__how a { color: #fff; font-weight: 500; text-underline-offset: 4px; }
+.home .prefeitos__nums { display: block; margin: 0; border: 0; }
+.home .prefeitos__nums div, .home .prefeitos__nums div + div { display: block; padding: 0 0 28px; border: 0; }
+.home .prefeitos__nums strong { display: block; font-size: clamp(34px, 3.4vw, 46px); letter-spacing: -0.04em; }
+.home .prefeitos__nums span { display: block; max-width: 38ch; margin-top: 8px; font-size: 16px; }
+.home .prefeitos__nums em { display: block; margin-top: 4px; font: 14px var(--sans); color: #fff; }
+
+/* ---------- Tese ---------- */
+.home .tese__title { margin-top: 0; max-width: 20ch; letter-spacing: -0.04em; }
+.home .tese__title span { color: rgba(255, 255, 255, 0.6); }
+.uso {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+  margin-top: clamp(48px, 7vw, 88px);
+}
+.uso .waffle { gap: clamp(4px, 0.6vw, 8px); }
+.uso .waffle i { background: #242724; border-radius: 0 36% 0 0; }
+.uso .waffle i.on { background: #3ccf75; }
+.waffle.espera i.on { background: #242724; }
+.waffle.acende i.on { animation: acende 0.35s var(--ease-out) backwards; }
+@keyframes acende { from { background: #242724; transform: scale(0.8); } }
+.uso__item { display: grid; grid-template-columns: 3.1em 1fr; gap: 20px; align-items: baseline; padding: 20px 0; }
+.uso__item strong { font-size: clamp(30px, 3vw, 40px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.uso__item p { max-width: 34ch; color: rgba(255, 255, 255, 0.78); }
+.uso__item { grid-template-columns: 110px 1fr; }
+.uso__item--um { display: block; padding: 0 0 36px; }
+.uso__item--um strong { font-size: clamp(84px, 11vw, 160px); line-height: 0.85; color: #3ccf75; }
+.uso__item--um p { margin-top: 20px; max-width: 24ch; font-size: clamp(20px, 2vw, 26px); line-height: 1.35; color: #fff; }
+.home .tese__q em { color: rgba(255, 255, 255, 0.65); }
+.home .source { font: 14px var(--sans); color: rgba(255, 255, 255, 0.65); }
+
+/* ---------- Serviços ---------- */
+.lista__i {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.35fr) minmax(0, 0.7fr);
+  gap: 12px clamp(24px, 4vw, 56px);
+  align-items: baseline;
+  padding: clamp(24px, 3vw, 36px) 0;
+  border-top: 1px solid var(--line);
+}
+.lista__i:last-child { border-bottom: 1px solid var(--line); }
+.lista__i h3 { font-size: clamp(26px, 3.2vw, 42px); letter-spacing: -0.035em; }
+.lista__i > p { max-width: 48ch; color: var(--muted); }
+.lista .tags { margin: 0; padding: 0; gap: 4px 14px; }
+.lista .tags li { padding: 0; border: 0; font: 15px var(--sans); }
+
+/* ---------- WebGIS: o mapa aparece de verdade ---------- */
+.home .checks li { font-size: 18px; }
+.home .stack li { font: 14px var(--sans); }
+.home .map { width: min(1360px, calc(100vw - 2 * var(--gutter))); margin-inline: calc(50% - min(1360px, 100vw - 2 * var(--gutter)) / 2); }
+.home .live__overlay { flex-direction: row; justify-content: center; align-items: flex-end; padding: clamp(14px, 2.4vw, 32px); background: none; text-align: left; }
+.home .live__frame:hover .live__overlay { background: none; }
+.home .live__hint { padding: 10px 14px; background: var(--black); color: #fff; font: 14px var(--sans); }
+.home .live.is-loading .live__overlay { background: rgba(10, 11, 10, 0.72); }
+.home :is(.map__title, .map__coords, .chip) { font-family: var(--sans); font-size: 14px; }
+
+/* ---------- Método: quatro degraus ---------- */
+@media (min-width: 1025px) {
+  .home .step:nth-child(1) { margin-top: 144px; }
+  .home .step:nth-child(2) { margin-top: 96px; }
+  .home .step:nth-child(3) { margin-top: 48px; }
+  .home #metodo .section__head { max-width: 620px; margin-bottom: 0; }
+}
+.home .step::before { height: 3px; background: var(--ink); }
+.home .step:last-child::before { background: var(--accent); }
+.home .step__n { font: 600 17px var(--sans); }
+.home .step p { font-size: 16px; }
+
+/* ---------- Para quem ---------- */
+.home .quem { grid-template-columns: 1.1fr 1fr; align-items: stretch; }
+.home .quote { display: flex; align-items: flex-end; min-height: clamp(240px, 34vw, 440px); margin: 0; padding: clamp(24px, 3.4vw, 48px); border-radius: 0 clamp(48px, 9vw, 120px) 0 0; }
+.home .quote p { max-width: 9ch; font-size: clamp(42px, 5.6vw, 76px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+.quem__body { align-self: center; }
+.quem__body .section__title { font-size: clamp(30px, 3.4vw, 44px); }
+.quem__body > p { margin-top: 24px; }
+
+/* ---------- Contato ---------- */
+.home .cta__title { margin-top: 0; letter-spacing: -0.04em; }
+.home .cta__lead { color: rgba(255, 255, 255, 0.78); }
+.home .footer { color: rgba(255, 255, 255, 0.7); }
+.home .footer__links { flex-wrap: wrap; gap: 10px 24px; }
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 1024px) {
+  .abre { grid-template-columns: 1fr; }
+  .home .hero__lead { max-width: 46ch; }
+}
+@media (max-width: 860px) {
+  .prefeitos__base, .uso, .home .quem { grid-template-columns: 1fr; }
+  .uso .waffle { max-width: 420px; }
+  .lista__i { grid-template-columns: 1fr; }
+  .home .live__frame { aspect-ratio: 4 / 3.4; }
+  .home .live__preview { object-position: 52% center; }
+  .home .live__overlay { flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 8px; }
+}
+@media (max-width: 640px) {
+  .vira__l { grid-template-columns: 36px 1.2fr 1fr; height: 52px; }
+  .vira__cab { height: 40px; }
+  .vira__l > span:nth-of-type(1), .vira__l > span:nth-of-type(3) { display: none; }
+  .vira__l > * { padding: 0 10px; }
+  .vira__sistema { font-size: 15px; }
+  .vira__linha b { bottom: 3px; }
+  .vira__sistema .vira__l:not(.vira__cab) span:nth-child(3) { font-weight: 600; }
+  .home .live__hint { font-size: 13px; padding: 8px 12px; }
+  .home .live__play { padding: 15px 20px; font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vira, .waffle.acende i.on { animation: none; }
+  .home .btn:active { transform: none; }
+}
+
+/* ---------- Modo escuro e modo foco ---------- */
+[data-tema="escuro"] .vira__sistema { background: #050605; }
+[data-tema="escuro"] .vira__palco { box-shadow: 0 0 0 1px var(--line); }
+[data-foco="1"] .vira__range { cursor: default; }
+[data-tema="escuro"] .home .step:last-child .step__n { color: #fff; }

@@ -17,6 +17,7 @@ Site estático, sem build — basta abrir `index.html` ou publicar a pasta em qu
 - `assets/og-*.jpg` — imagens de compartilhamento (WhatsApp, LinkedIn) de cada página
 - `.github/workflows/manter-mapa-acordado.yml` — acessa o BzR Território no Render a cada 10 min (7h–23h) para o mapa não "dormir"
 - `css/style.css` — estilos; tokens de marca no `:root`
+- `css/home.css` e `js/home.js` — só da página inicial: o comparador arrastável planilha/sistema na abertura (dados fictícios) e o quadro de 100 blocos dos 26%
 - `js/main.js` — animações de entrada, contadores e o carregamento sob demanda do mapa WebGIS real (iframe do BzR Território)
 - `assets/` — logotipo (versões escura e branca), favicon, ícone de app e prévia do mapa WebGIS
 
